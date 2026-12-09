@@ -212,6 +212,34 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 /* 輸入框提示字最少 4.5:1（2026-12 Impeccable 評審）；工具唔好改淡 */
 ::placeholder{color:#6B7877;opacity:1}
 :where(input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=file]),select,textarea):focus{outline:none;border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand)}
+/* 上限對照條（2026 年 12 月）：「你的數字 vs 上限」結果（長生津、公屋、富戶等）。
+   <div class="mk-limit ok|warn|bad"><div class="mk-limit-h"><span class="mk-limit-k">資產</span><span class="mk-limit-v"><b>$520,000</b>／上限 $590,000</span></div>
+   <div class="mk-limit-bar"><i style="width:88%"></i></div><div class="mk-limit-gap">仍有 $70,000</div></div>
+   ok：上限 90% 以下；warn：90%–100%（接近上限）；bad：超出。數字同「仍有／超出」一定要寫，唔可以只靠條同顏色。 */
+.mk-limit{margin:10px 0;--lc:var(--mk-brand);--lt:var(--mk-brand-ink)}
+.mk-limit.warn{--lc:#D99A00;--lt:var(--mk-warn)}
+.mk-limit.bad{--lc:var(--mk-danger);--lt:var(--mk-danger)}
+.mk-limit-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:14px}
+.mk-limit-k{font-weight:700;color:var(--mk-ink)}
+.mk-limit-v{color:var(--mk-muted);font-variant-numeric:tabular-nums}
+.mk-limit-v b{color:var(--mk-ink);font-family:"Barlow","Noto Sans HK",system-ui,sans-serif;font-size:16px}
+.mk-limit-bar{height:10px;border-radius:99px;background:#E7ECEB;overflow:hidden;margin:6px 0 4px}
+.mk-limit-bar>i{display:block;height:100%;border-radius:99px;background:var(--lc);min-width:4px}
+.mk-limit-gap{font-size:14px;font-weight:700;color:var(--lt)}
+/* 分級條：結果有幾級（例如富戶 2.5／3.5／4.5 倍、遷出）。每段 <span style="flex:N" class="lv0…lv4">，選中加 .on；
+   <b class="mk-tiers-pin" style="left:43%">你在這裡</b>；下面 .mk-tiers-lab 每格同一個 flex，寫級別名同起點（<i> 包住數字，手機用「5.2 萬」咁短）。 */
+.mk-tiers{position:relative;padding-top:26px;margin:10px 0}
+.mk-tiers-bar,.mk-tiers-lab{display:flex;gap:2px}
+.mk-tiers-bar>span{height:12px;opacity:.35}
+.mk-tiers-bar>span:first-child{border-radius:99px 0 0 99px}.mk-tiers-bar>span:last-child{border-radius:0 99px 99px 0}
+.mk-tiers-bar>span.on{opacity:1;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}
+.mk-tiers .lv0{background:var(--mk-brand)}.mk-tiers .lv1{background:#E8B931}.mk-tiers .lv2{background:#D99A00}.mk-tiers .lv3{background:#E0624F}.mk-tiers .lv4{background:var(--mk-danger)}
+.mk-tiers-pin{position:absolute;top:0;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--mk-ink);white-space:nowrap;background:#fff;border:1px solid var(--mk-line);border-radius:6px;padding:0 6px;line-height:20px}
+.mk-tiers-pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top-color:var(--mk-ink)}
+.mk-tiers-lab>span{font-size:12px;line-height:1.35;color:var(--mk-muted);padding-top:4px;min-width:0;overflow-wrap:anywhere}
+.mk-tiers-lab>span.on{color:var(--mk-ink);font-weight:700}
+.mk-tiers-lab>span>i{font-style:normal;white-space:nowrap;font-family:"Barlow","Noto Sans HK",system-ui,sans-serif}
+@media print{.mk-limit-bar,.mk-tiers-bar>span{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* ===== MKPA 統一標準 完 ===== */
 
 /* ===== 工具樣式 ===== */
@@ -459,9 +487,9 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
   <div class="mk-wrap mk-bar">
     <a class="mk-title" href="./"><img class="mk-logo" src="favicon.svg" alt="" width="34" height="34"><span class="mk-name">長者公屋＋長生津計算機<small class="mk-sub">一次過看長生津及公屋資格</small></span></a>
     <nav class="mk-tabs" aria-label="情況">
-      <button type="button" class="mk-tab mk-cat-1" data-s="1">① 住公屋申請長生津</button>
-      <button type="button" class="mk-tab mk-cat-2" data-s="2">② 領長生津申請公屋</button>
-      <button type="button" class="mk-tab mk-cat-3" data-s="3">③ 兩樣都有：申報／覆檢</button>
+      <button type="button" class="mk-tab mk-cat-1" data-s="1">① 住公屋，想申請長生津</button>
+      <button type="button" class="mk-tab mk-cat-2" data-s="2">② 領長生津，想申請公屋</button>
+      <button type="button" class="mk-tab mk-cat-3" data-s="3">③ 住公屋又領長生津</button>
     </nav>
     <div class="mk-actions">
       <button type="button" class="mk-share-btn" onclick="shareScheme()">分享<span class="mk-long">呢個方案</span></button>
@@ -475,7 +503,7 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
 <div class="mk-wrap">
   <section class="intro">
     <h1>長生津和公屋，兩邊一次過看</h1>
-    <p>社署（長生津）和房委會（公屋）各自審查入息及資產，計法並不相同：例如有人壽、醫療或危疾保障的保單現金價值，社署不計，房委會計。先選擇情況，再填寫需要的資料，結果分兩欄顯示。只作初步參考，最終以兩個部門審核為準。</p>
+    <p>長生津（社署）和公屋（房委會）的入息資產計法不同，例如有保障成份的保單現金價值，社署不計、房委會計。先選擇情況，再填寫資料，結果分兩欄顯示。</p>
     <div class="asof">
       <span>限額：長生津 <b>2026 年 2 月 1 日</b>起｜公屋 <b>2026/27 年度</b>（4 月 1 日起）</span>
     </div>
@@ -484,8 +512,8 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
   <section class="step" id="step1">
     <div class="step-h"><span class="step-no">1</span><h2>選擇情況</h2><p>按長者現時的情況選擇一項，之後只會問需要的資料。</p></div>
     <div class="sits">
-      <button type="button" class="sit mk-cat-1" data-s="1" aria-pressed="false"><span class="k"><span class="mk-dot"></span>情況 ①</span><b>現住公屋，想申請長生津</b><span class="d">看長生津能否批出，以及公屋住戶申報會否受影響。</span></button>
-      <button type="button" class="sit mk-cat-2" data-s="2" aria-pressed="false"><span class="k"><span class="mk-dot"></span>情況 ②</span><b>現領長生津，想申請公屋</b><span class="d">看遞表及配屋前詳細審查是否符合，可用哪個長者優先計劃。</span></button>
+      <button type="button" class="sit mk-cat-1" data-s="1" aria-pressed="false"><span class="k"><span class="mk-dot"></span>情況 ①</span><b>住公屋，想申請長生津</b><span class="d">看長生津能否批出，以及公屋住戶申報會否受影響。</span></button>
+      <button type="button" class="sit mk-cat-2" data-s="2" aria-pressed="false"><span class="k"><span class="mk-dot"></span>情況 ②</span><b>領長生津，想申請公屋</b><span class="d">看遞表及配屋前詳細審查是否符合，可用哪個長者優先計劃。</span></button>
       <button type="button" class="sit mk-cat-3" data-s="3" aria-pressed="false"><span class="k"><span class="mk-dot"></span>情況 ③</span><b>住公屋又領長生津</b><span class="d">定期申報（住戶申報／富戶政策）及長生津覆檢。</span></button>
     </div>
   </section>
@@ -665,7 +693,7 @@ const has = id => $("#" + id).value.trim() !== "";
 const c = id => $("#" + id).checked;
 // 僱員強制性供款：18–64 歲、月入 $7,100 以上先要供（5%，上限 $1,500）
 const mpfDed = (w, age) => (age >= 65 || age < 18 || w < 7100) ? 0 : Math.min(w * 0.05, 1500);
-const near = (val, lim) => val <= lim && val >= lim * 0.95; // 接近上限（5% 以內）
+const near = (val, lim) => val <= lim && val >= lim * 0.9; // 接近上限（10% 以內，跟 MKPA 標準上限對照條）
 
 /* ---------- 介面 ---------- */
 function setSit(s, scroll){
@@ -816,13 +844,23 @@ function scheme(ages){
 }
 
 /* ---------- 輸出元件 ---------- */
-function meter(label, val, lim){
-  const pct = lim ? Math.min(100, val / lim * 100) : 0;
-  const cls = val > lim ? "over" : pct >= 85 ? "near" : "";
-  const gap = val > lim ? `<span class="gap bad">超出 ${money(val - lim)}</span>` : `<span class="gap ok">仍有 ${money(lim - val)} 空間</span>`;
-  return `<div class="mrow"><span class="k">${label}</span><div class="bar ${cls}"><i style="width:${pct.toFixed(1)}%"></i></div>
-    <div class="txt"><b>${money(val)}</b> ／ 上限 ${money(lim)}　${gap}</div></div>`;
+function meter(label, val, lim){ return mkLimit(label, val, lim, money); }
+/* 標準上限對照條／分級條（mkpa-tools/_standard/snippets.html 第 8 段） */
+function mkLimit(label, val, lim, money){
+  var r = lim ? val / lim : 0, cls = val > lim ? 'bad' : r >= 0.9 ? 'warn' : 'ok';
+  var gap = val > lim ? '超出 ' + money(val - lim) : (cls === 'warn' ? '接近上限，' : '') + '仍有 ' + money(lim - val);
+  return '<div class="mk-limit ' + cls + '"><div class="mk-limit-h"><span class="mk-limit-k">' + label + '</span><span class="mk-limit-v"><b>' + money(val) + '</b>／上限 ' + money(lim) + '</span></div>'
+    + '<div class="mk-limit-bar" aria-hidden="true"><i style="width:' + Math.min(100, r * 100).toFixed(1) + '%"></i></div><div class="mk-limit-gap">' + gap + '</div></div>';
 }
+function mkTiers(tiers, val, max, money){
+  var span = function(t){ return ((t.to == null ? max : Math.min(t.to, max)) - t.from) / max; };
+  var on = tiers.findIndex(function(t){ return val >= t.from && (t.to == null || val <= t.to); });
+  var pin = Math.max(8, Math.min(92, val / max * 100));
+  return '<div class="mk-tiers"><b class="mk-tiers-pin" style="left:' + pin + '%">你在這裡</b><div class="mk-tiers-bar" aria-hidden="true">'
+    + tiers.map(function(t, i){ return '<span class="lv' + t.lv + (i === on ? ' on' : '') + '" style="flex:' + span(t) + '"></span>'; }).join('')
+    + '</div><div class="mk-tiers-lab">' + tiers.map(function(t, i){ return '<span class="' + (i === on ? 'on' : '') + '" style="flex:' + span(t) + '">' + t.n + '<br><i>' + (i ? money(t.from) : '') + '</i></span>'; }).join('') + '</div></div>';
+}
+const wan = n => (n / 10000).toFixed(n >= 1e6 ? 0 : 1).replace(/\.0$/, "") + " 萬";
 const box = (cls, t, vv, s, extra) => `<div class="check ${cls}"><div class="t">${t}</div><div class="v">${vv}</div>${s ? `<p class="s">${s}</p>` : ""}${extra || ""}</div>`;
 const EMO = { "長生津": "<i class=mk-ic-cash aria-hidden=true></i>", "公屋": "<i class=mk-ic-home aria-hidden=true></i>" };
 const col = (title, sub, body) => `<div class="col"><div class="col-h"><h3>${EMO[title] ? EMO[title] + " " : ""}${title}</h3><small>${sub}</small></div><div class="col-b">${body}</div></div>`;
@@ -850,7 +888,7 @@ function oalaColumn(d){
   else if (r.incOk && r.astOk) {
     const nr = near(r.inc, r.L.inc) || near(r.ast, r.L.ast);
     main = box(nr ? "warn" : "ok", "結果", (S === 1 ? "初步符合資格" : "初步可繼續領取") + (nr ? "，但接近上限" : ""),
-      `每月 <b class="num">${money(OALA.rate)}</b>${MAR && d.sp >= 65 ? "；配偶年滿 65 歲亦可各自申領" : ""}。` + (nr ? "離上限不足 5%，入息或資產稍增便會超出。" : ""), meters);
+      `每月 <b class="num">${money(OALA.rate)}</b>${MAR && d.sp >= 65 ? "；配偶年滿 65 歲亦可各自申領" : ""}。` + (nr ? "離上限不足 10%，入息或資產稍增便會超出。" : ""), meters);
   }
   else main = box("bad", "結果", S === 1 ? "初步不符合" : "超出限額",
     (!r.incOk && !r.astOk ? "入息和資產都超出" : !r.incOk ? "入息超出" : "資產超出") + "長生津上限" + (S === 1 ? "。" : "，須即時通知社署。"), meters);
@@ -895,7 +933,7 @@ function prhApplyColumn(d){
   } else {
     const st = (r, label, sub) => {
       const ok = r.incOk && r.astOk, nr = ok && (near(r.inc, r.incL) || near(r.ast, r.astL));
-      return box(ok ? (nr ? "warn" : "ok") : "bad", label, ok ? (nr ? "初步符合，但接近上限" : "初步符合限額") : "超出限額", sub + (nr ? "離上限不足 5%。" : ""),
+      return box(ok ? (nr ? "warn" : "ok") : "bad", label, ok ? (nr ? "初步符合，但接近上限" : "初步符合限額") : "超出限額", sub + (nr ? "離上限不足 10%。" : ""),
         `<div class="meter">${meter("入息", r.inc, r.incL)}${meter("資產", r.ast, r.astL)}</div>`);
     };
     const lbl = r => `${r.n} 人${r.nk ? "非親屬長者住戶" : r.all60 ? "全長者家庭（資產限額 ×2）" : "家庭"}`;
@@ -962,6 +1000,7 @@ function prhTenantColumn(d){
   return col("公屋", `住戶申報・${sub}`, body + `<p class="sub-h">原因</p>${list(why)}` + (exempt ? "" : breakdown(d, "p"))
     + more([[GUIDE.prh + "#review", "入住後的申報時間表"], [GUIDE.prh + "#declare", "要申報甚麼、以哪段時間計"]]));
 }
+const TIERS = L => [{n:"正常租金",from:0,to:L*2,lv:0},{n:"2.5 倍",from:L*2+1,to:L*3,lv:1},{n:"3.5 倍",from:L*3+1,to:L*4,lv:2},{n:"4.5 倍",from:L*4+1,to:L*5,lv:3},{n:"遷出",from:L*5+1,to:null,lv:4}];
 function wellOff(inc, ast, n, i, all55, label, prop){
   const L = PRH.inc[i], ratio = inc / L;
   const astLine = all55 && n <= 3 ? PRH.wo55Ast : PRH.woAst[i];
@@ -978,10 +1017,8 @@ function wellOff(inc, ast, n, i, all55, label, prop){
     if (near(inc, nl)) { cls = "warn"; vv += "，但接近下一級"; s += `離下一級只差 <b class="num">${money(nl - inc)}</b>，入息稍增便會${t[0] === 2 ? "要繳 2.5 倍淨租金" : t[0] === 5 ? "須遷出" : "升一級租金"}。`; }
     else if (near(ast, astLine)) { cls = "warn"; s += "資產淨值接近遷出界線。"; }
   }
-  const nextLim = ratio <= 2 ? L * 2 : ratio <= 3 ? L * 3 : ratio <= 4 ? L * 4 : L * 5;
-  const incLabel = ratio <= 2 ? "正常租金上限（2 倍）" : "下一級上限";
   return box(cls, label, vv, s,
-    `<div class="meter">${meter("入息", inc, nextLim)}<div class="txt" style="font-size:12.5px;color:var(--mk-muted);margin:2px 0 0 52px">${incLabel}</div>${meter("資產", ast, astLine)}<div class="txt" style="font-size:12.5px;color:var(--mk-muted);margin:2px 0 0 52px">遷出界線${all55 && n <= 3 ? "（全部成員年逾 55 歲）" : "（入息限額 100 倍）"}</div></div>`);
+    `<div class="meter"><p class="mk-limit-k" style="margin:10px 0 0;font-size:14px">入息對比租金級別</p>${mkTiers(TIERS(L), inc, L * 6, wan)}${meter(all55 && n <= 3 ? "資產對比遷出界線（全部成員年逾 55 歲）" : "資產對比遷出界線（入息限額 100 倍）", ast, astLine)}</div>`);
 }
 
 /* ---------- 兩邊差異 ---------- */
@@ -1027,7 +1064,7 @@ function kpis(d){
   const R = cols.map(cl => { const ck = cl.querySelector(".check"), cls = ["ok","warn","bad","info"].find(k => ck.classList.contains(k));
     return { cls, v: ck.querySelector(".v").textContent, t: ck.querySelector(".t").textContent }; });
   const C = { ok: "var(--mk-brand)", warn: "#D99A1C", bad: "var(--mk-danger)", info: "var(--mk-muted)" };
-  const PILL = { ok: "沒有問題", warn: "接近上限", bad: "不符合", info: "請留意" };
+  const PILL = { ok: "符合", warn: "接近上限", bad: "不符合", info: "請留意" };
   const oOk = R[0].cls === "ok" || R[0].cls === "warn";
   const pay = oOk ? [money(OALA.rate), "長生津每月金額" + (MAR && d.sp >= 65 ? "（每人）" : "")]
     : d.age >= 70 ? [money(OALA.oaa), "可改申請生果金（每月）"] : ["—", "未符合長生津；70 歲起可申請生果金"];
