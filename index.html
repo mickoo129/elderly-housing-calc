@@ -275,6 +275,9 @@ a{color:var(--mk-brand-ink)}
 .field input:focus,.field select:focus{outline:none;border-color:var(--mk-brand)}
 .field.ins input{border-color:var(--mk-cat-5);background:var(--mk-cat-5-soft)}
 .field.ins input:focus{border-color:var(--mk-brand)}
+.field.ins input::placeholder{color:var(--mk-muted)}
+/* 標準 mkpa.css 嘅 .mk-kpi-s 係 11.5px，低過標準「客人睇到嘅字最細 12px」；喺度先拉返 12px，等標準改咗就可以刪 */
+.mk-kpi-s{font-size:12px}
 .field.ins label.l::after{content:"兩邊計法不同";margin-left:6px;font-size:11.5px;font-weight:700;color:var(--mk-cat-5-ink);background:var(--mk-surface);border:1px solid var(--mk-cat-5);border-radius:999px;padding:0 6px;vertical-align:1px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{font:inherit;font-size:14.5px;border:1px solid var(--mk-line);background:var(--mk-surface);color:var(--mk-ink);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:38px}
@@ -350,8 +353,8 @@ a{color:var(--mk-brand-ink)}
 .why .src{color:var(--mk-muted);font-size:12.5px}
 .sub-h{font-size:13px;font-weight:700;color:var(--mk-muted);margin:0 0 -6px}
 /* 結果欄底：連去公屋／長生津全程指南 */
-.more{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--mk-line);padding-top:10px;font-size:14px}
-.more a{color:var(--mk-brand-ink);font-weight:700;text-decoration:none}
+.more{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--mk-line);padding-top:10px;font-size:14px}
+.more a{color:var(--mk-brand-ink);font-weight:700;text-decoration:none;display:flex;align-items:center;min-height:40px}
 .more a:hover{text-decoration:underline}
 .more .k{font-size:13px;font-weight:700;color:var(--mk-muted)}
 .lump{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px;border-top:1px dashed var(--mk-line);padding-top:12px}
@@ -400,6 +403,7 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
 .mk-footer a{color:#fff}
 .mk-footer .src{margin:0 0 14px;padding-left:18px}
 .mk-footer .src li{margin:2px 0}
+.mk-footer .src li a{display:inline-block;min-height:24px;padding:2px 0}
 .mk-footer .mk-ecard{color:var(--mk-ink)}
 .mk-footer .mk-ecard a{color:#fff}
 .mk-footer .mk-copy{color:#C9DDD8}
@@ -863,7 +867,7 @@ function oalaColumn(d){
   if (d.sup) why.push(li(`不同住子女、親友給的 <b class="num">${money(d.sup)}</b> 社署<b>不計入息</b>，但儲起來的部分會變成資產。`, true));
   if (MAR && r.spU65 && (d.mpfS || d.wS)) why.push(li("配偶未滿 65 歲：其強積金權益<b>豁免</b>計資產，每月強制性供款亦不計入息。", true));
   if (d.mpfA) why.push(li(`長者本人的強積金 <b class="num">${money(d.mpfA)}</b> 計資產（年滿 65 歲可提取）。`));
-  if (d.oth) why.push(li(`利息、股息 <b class="num">${money(d.oth)}</b> 不計入息：社署入息定義沒有列出（存款、股票本身已計資產）。如有疑問請向社署確認。`, true));
+  if (d.oth) why.push(li(`利息、股息、保單紅利 <b class="num">${money(d.oth)}</b> 不計入息：社署入息定義沒有列出（存款、股票本身已計資產）。如有疑問請向社署確認。`, true));
   if (d.others.length) why.push(li("同住子女等家人的入息和資產<b>不計</b>：長生津只看長者本人及配偶。"));
   if (S === 2) why.push(li("獲編配公屋本身不影響長生津，但地址改變要通知社署。"));
   if (S === 3) why.push(li("社署會隨機抽查覆檢；入息、資產超出限額或婚姻狀況改變，要即時申報。"));
@@ -918,7 +922,7 @@ function prhApplyColumn(d){
   if (d.dedRet || d.dedOth) why.push(li(`一筆過退休金、家人離世或危疾賠償共 <b class="num">${money(d.dedRet + d.dedOth)}</b> 申請公屋<b>不可</b>扣除；住進公屋後的富戶申報才可扣除。`, true));
   if (d.wA || d.wS) why.push(li("工作收入已扣強制性強積金供款（5%，上限 $1,500）；65 歲或以上毋須供款，不扣。"));
   if (d.rent) why.push(li("收租再扣 20% 開支後計入息。"));
-  if (d.oth) why.push(li(`利息、股息 <b class="num">${money(d.oth)}</b> 房委會計入息；長生津則不計。`, true));
+  if (d.oth) why.push(li(`利息、股息、保單紅利 <b class="num">${money(d.oth)}</b> 房委會計入息；長生津則不計。`, true));
   why.push(li("由遞表到簽租約都要一直符合限額，限額每年 4 月更新，詳細審查時按當時限額計。"));
   return col("公屋", `申請輪候及配屋前詳細審查・限額 ${PRH.asOf}`, body + `<p class="sub-h">原因</p>${list(why)}` + breakdown(d, "p")
     + more([[GUIDE.prh + "#types", "公屋申請類別及長者優先計劃"], [GUIDE.prh + "#process", "公屋申請流程及詳細資格審查"]]));
@@ -947,7 +951,7 @@ function prhTenantColumn(d){
     body += wellOff(inc, ast, n, i, all55, "富戶政策評估", prop);
   }
   if (!exempt) {
-    if (d.oth) why.push(li(`利息、股息 <b class="num">${money(d.oth)}</b> 房委會計入息；長生津不計。`, true));
+    if (d.oth) why.push(li(`利息、股息、保單紅利 <b class="num">${money(d.oth)}</b> 房委會計入息；長生津不計。`, true));
     if (d.ins) why.push(li(`保單現金價值 <b class="num">${money(d.ins)}</b> 富戶申報<b>要計</b>資產（有現金價值的保險，按申報月最後一日價值）；長生津只豁免有保障成份的保單。`, true));
     if (d.sup) why.push(li(`不同住子女、親友給的 <b class="num">${money(d.sup)}</b> 房委會計入息；長生津不計。`, true));
     if (d.mpfA || d.mpfS) why.push(li("可隨時提取的強積金計資產；已收取的一筆過退休金可從資產扣除（HD1119C 註八）。"));
@@ -986,7 +990,7 @@ function diffBox(d){
   if (d.insP) items.push(li(`<b>有保障成份的保單現金價值 ${money(d.insP)}</b>：社署不計，房委會計。`, true));
   if (d.hkSelf) items.push(li("<b>自住香港物業</b>：長生津豁免，申請公屋則不可擁有。", true));
   if (d.sup) items.push(li(`<b>子女親友資助 ${money(d.sup)}</b>：社署不計入息，房委會計。`, true));
-  if (d.oth) items.push(li(`<b>利息、股息 ${money(d.oth)}</b>：社署入息定義沒有列出（不計），房委會計入息。`, true));
+  if (d.oth) items.push(li(`<b>利息、股息、保單紅利 ${money(d.oth)}</b>：社署入息定義沒有列出（不計），房委會計入息。`, true));
   if (MAR && d.mpfS) items.push(li("<b>配偶強積金</b>：社署在配偶未滿 65 歲時豁免；房委會看是否已可提取。", true));
   if (d.others.length) items.push(li("<b>同住家人</b>：長生津不計，公屋計入全戶入息資產。", true));
   if (!items.length) return "";
@@ -1030,7 +1034,13 @@ function kpis(d){
   const card = (emo, name, r) => `<div class="mk-kpi" style="--c:${C[r.cls]}"><div class="mk-kpi-t">${emo} ${name}</div><div class="mk-kpi-v txt">${r.v}</div><div class="mk-kpi-s"><span class="mk-rate ${r.cls}">${PILL[r.cls]}</span>${r.t !== "結果" ? `<span>${r.t}</span>` : ""}</div></div>`;
   $("#out").insertAdjacentHTML("afterbegin", `<div class="mk-kpis">
     <div class="mk-kpi"><div class="mk-kpi-t"><i class=mk-ic-pig-money aria-hidden=true></i>每月可領</div><div class="mk-kpi-v">${pay[0]}</div><div class="mk-kpi-s">${pay[1]}</div></div>
-    ${card("<i class=mk-ic-cash aria-hidden=true></i>", "長生津", R[0])}${card("<i class=mk-ic-home aria-hidden=true></i>", "公屋", R[1])}</div>`);
+    ${card("<i class=mk-ic-cash aria-hidden=true></i>", "長生津", R[0])}${card("<i class=mk-ic-home aria-hidden=true></i>", "公屋", R[1])}${waitKpi(cols[1])}</div>`);
+}
+/* 情況 ② 加第四張卡：由公屋欄「大約要等多久」抽出嚟 */
+function waitKpi(col){
+  const w = [...col.querySelectorAll(".check")].find(k => k.querySelector(".t").textContent === "大約要等多久");
+  if (!w) return "";
+  return `<div class="mk-kpi"><div class="mk-kpi-t"><i class=mk-ic-hourglass aria-hidden=true></i>大約要等多久</div><div class="mk-kpi-v txt">${w.querySelector(".v").textContent}</div><div class="mk-kpi-s">房屋局平均數，截至 ${WAIT.asOf}</div></div>`;
 }
 
 /* ---------- 每段小計（只係將已填數字加埋，唔代表兩邊實際計法） ---------- */
