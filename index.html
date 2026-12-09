@@ -275,6 +275,9 @@ a{color:var(--mk-brand-ink)}
 .field input:focus,.field select:focus{outline:none;border-color:var(--mk-brand)}
 .field.ins input{border-color:var(--mk-cat-5);background:var(--mk-cat-5-soft)}
 .field.ins input:focus{border-color:var(--mk-brand)}
+.field.ins input::placeholder{color:var(--mk-muted)}
+/* 標準 mkpa.css 嘅 .mk-kpi-s 係 11.5px，低過標準「客人睇到嘅字最細 12px」；喺度先拉返 12px，等標準改咗就可以刪 */
+.mk-kpi-s{font-size:12px}
 .field.ins label.l::after{content:"兩邊計法不同";margin-left:6px;font-size:11.5px;font-weight:700;color:var(--mk-cat-5-ink);background:var(--mk-surface);border:1px solid var(--mk-cat-5);border-radius:999px;padding:0 6px;vertical-align:1px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{font:inherit;font-size:14.5px;border:1px solid var(--mk-line);background:var(--mk-surface);color:var(--mk-ink);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:38px}
@@ -349,6 +352,15 @@ a{color:var(--mk-brand-ink)}
 .why b{font-weight:700}
 .why .src{color:var(--mk-muted);font-size:12.5px}
 .sub-h{font-size:13px;font-weight:700;color:var(--mk-muted);margin:0 0 -6px}
+/* 結果欄底：連去公屋／長生津全程指南 */
+.more{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--mk-line);padding-top:10px;font-size:14px}
+.more a{color:var(--mk-brand-ink);font-weight:700;text-decoration:none;display:flex;align-items:center;min-height:40px}
+.more a:hover{text-decoration:underline}
+.more .k{font-size:13px;font-weight:700;color:var(--mk-muted)}
+.lump{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px;border-top:1px dashed var(--mk-line);padding-top:12px}
+.lump>p{grid-column:1/-1;font-size:13px;color:var(--mk-muted);margin:0}
+@media (max-width:1023px){.lump{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.lump{grid-template-columns:1fr}}
 .diff-box{margin-top:16px;border:1px solid var(--mk-cat-5);background:var(--mk-cat-5-soft);border-radius:14px;padding:14px 16px}
 .diff-box h3{font-size:16px;color:var(--mk-cat-5-ink);margin-bottom:8px}
 .diff-box .why li.diff::before{background:var(--mk-cat-5-ink)}
@@ -391,6 +403,7 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
 .mk-footer a{color:#fff}
 .mk-footer .src{margin:0 0 14px;padding-left:18px}
 .mk-footer .src li{margin:2px 0}
+.mk-footer .src li a{display:inline-block;min-height:24px;padding:2px 0}
 .mk-footer .mk-ecard{color:var(--mk-ink)}
 .mk-footer .mk-ecard a{color:#fff}
 .mk-footer .mk-copy{color:#C9DDD8}
@@ -417,7 +430,7 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
   .step{border:0;padding:0;margin-top:8px}
   .summary{display:block;font-size:10pt;color:var(--mk-ink);margin:0 0 8px}
   .summary b{color:var(--mk-deep)}
-  .bd,.ref-toggle{display:none!important}
+  .bd,.ref-toggle,.more{display:none!important}
   .print-only{display:block;margin-top:10px}
   .print-only h3{font-size:11pt;margin:0 0 4px}
   .print-only td.amt{text-align:right;font-family:var(--mk-num);white-space:nowrap}
@@ -513,7 +526,7 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
         <div class="field"><label class="l" for="pen">長俸、退休金、年金</label><input id="pen" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">年金按月攤分</div></div>
         <div class="field"><label class="l" for="rent">收租</label><input id="rent" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">扣差餉、地租後</div></div>
         <div class="field ins"><label class="l" for="sup">不同住子女、親友給的錢</label><input id="sup" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">家用、零用錢；同住家人的錢不用填</div></div>
-        <div class="field ins"><label class="l" for="oth">利息、股息</label><input id="oth" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">按月平均；社署入息定義沒有列出，長生津不計</div></div>
+        <div class="field ins"><label class="l" for="oth">利息、股息、保單派發的紅利</label><input id="oth" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">按月平均，包括已派發或提取的保單紅利及利息；社署入息定義沒有列出，長生津不計</div></div>
       </div>
     </div>
 
@@ -531,6 +544,13 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
         <div class="field wide"><label class="chk"><input type="checkbox" id="hkSelf"><span>擁有一個<b>自住</b>的香港住宅物業（包括與他人共同擁有）</span></label>
           <label class="chk"><input type="checkbox" id="hkOther"> 另外擁有其他香港住宅物業（非自住）</label>
           <div class="field" id="f_hkOtherV" hidden style="max-width:360px;margin-top:6px"><label class="l" for="hkOtherV">非自住香港住宅物業市值</label><input id="hkOtherV" type="number" inputmode="numeric" min="0" placeholder="0"></div></div>
+        <div class="field wide"><label class="chk"><input type="checkbox" id="hasLump"><span>存款或投資之中，有一筆過收取的退休金或賠償</span></label><div class="hint">公屋在某些情況下可以從資產中扣除，長生津則照計</div></div>
+        <div class="lump" id="f_lump" hidden>
+          <p>以下金額已包括在上面的存款或投資之內，只填仍然保留的部分。</p>
+          <div class="field"><label class="l" for="dedRet">一筆過退休金</label><input id="dedRet" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">強積金、公積金、長俸一筆過提取</div></div>
+          <div class="field"><label class="l" for="dedAcc">意外受傷的一筆過賠償</label><input id="dedAcc" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">因工作、交通或其他意外受傷，引致喪失工作能力</div></div>
+          <div class="field"><label class="l" for="dedOth">家人離世或危疾的一筆過賠償</label><input id="dedOth" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">家人離世的保險或法定賠償、危疾保險賠償</div></div>
+        </div>
       </div>
     </div>
 
@@ -559,6 +579,7 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
         <tr><td>自住香港住宅物業</td><td class="n">一個豁免</td><td class="y">申請公屋不可擁有；住戶擁有須遷出</td></tr>
         <tr><td>內地、海外物業</td><td>計資產</td><td>計資產（扣除按揭）</td></tr>
         <tr><td>強積金</td><td>長者本人的計；配偶未滿 65 歲豁免</td><td>已提取或可隨時提取的計</td></tr>
+        <tr><td>一筆過退休金、賠償</td><td>計入存款或投資</td><td>申請：只可扣意外受傷喪失工作能力的賠償；富戶申報：退休金、意外賠償、家人離世或危疾賠償都可扣</td></tr>
         <tr><td>不同住子女給的錢</td><td class="n">不計入息</td><td class="y">計入息（親友資助）</td></tr>
         <tr><td>長生津、生果金本身</td><td>—</td><td class="n">不計入息（申請及富戶申報都剔除）</td></tr>
         <tr><td>工作收入</td><td>計；配偶未滿 65 歲的強制性供款可豁免</td><td>可扣強制性強積金供款（5%，上限 $1,500；65 歲或以上毋須供款，不扣）</td></tr>
@@ -587,7 +608,8 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
       <li><a href="https://www.housingauthority.gov.hk/tc/flat-application/income-and-asset-limits/index.html" target="_blank" rel="noopener">房委會：公屋入息及資產限額（2026 年 4 月 1 日起）</a></li>
       <li><a href="https://www.housingauthority.gov.hk/tc/common/pdf/global-elements/forms/flat-application/HD274A.pdf" target="_blank" rel="noopener">房委會：入息及資產淨值限額 HD274A（2026 年 3 月）</a></li>
       <li><a href="https://www.housingauthority.gov.hk/tc/common/pdf/global-elements/forms/flat-application/HD274.pdf" target="_blank" rel="noopener">房委會：公共租住房屋申請須知 HD274（2022 年 11 月修訂）</a></li>
-      <li><a href="https://www.housingauthority.gov.hk/tc/public-housing/tenancy-matters/income-and-asset-declaration/index.html" target="_blank" rel="noopener">房委會：住戶入息及資產申報</a></li>
+      <li><a href="https://www.housingauthority.gov.hk/tc/public-housing/tenancy-matters/income-and-asset-declaration/index.html" target="_blank" rel="noopener">房委會：住戶入息及資產申報（富戶政策可扣除項目）</a></li>
+      <li><a href="https://www.hb.gov.hk/tc/publications/housing/cwt/index.html" target="_blank" rel="noopener">房屋局：公屋綜合輪候時間（截至 2026 年 9 月底，2026 年 11 月 20 日公布）</a></li>
       <li><a href="https://www.housingauthority.gov.hk/tc/common/pdf/public-housing/tenancy-matters/income-and-asset-declaration/HD1119C%20(Rev.%204-2026)%20sample.pdf" target="_blank" rel="noopener">房委會：富戶政策申報表樣本 HD1119C（2026 年 4 月）</a></li>
       <li><a href="https://www.housingauthority.gov.hk/tc/common/pdf/public-housing/tenancy-matters/income-and-asset-declaration/HD1120C%20(Rev.%204-2026).pdf" target="_blank" rel="noopener">房委會：富戶政策入息及資產淨值限額 HD1120C（2026 年 4 月）</a></li>
     </ul>
@@ -625,13 +647,17 @@ const PRH = {
   woAst: [1330000, 2070000, 2590000, 3210000, 4020000, 4670000, 5140000, 5750000, 6340000, 6920000],
   wo55Ast: 3210000 // 全部成員年逾 55 歲的 1–3 人家庭
 };
+/* 公屋輪候時間：房屋局每季公布（2、5、8、11 月），有需要先更新
+   comp／trad = 一般申請者（家庭及長者一人）綜合／只計傳統公屋；eldComp／eldTrad = 長者一人申請者 */
+const WAIT = { asOf: "2026 年 9 月底", comp: 4.4, trad: 5.3, eldComp: 3.2, eldTrad: 3.9 };
+const GUIDE = { prh: "https://prhhk.netlify.app/", oala: "https://oalahk.netlify.app/" };
 /* =================================================================== */
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const money = n => "$" + Math.round(n).toLocaleString("en-US");
-const NUMS = ["age","spAge","wA","wS","pen","rent","sup","oth","cash","inv","ins","insX","mpfA","mpfS","prop","hkOtherV","famInc","famAst"];
-const CHKS = ["nonkin","spEarly","hkSelf","hkOther","cssa","da","famEx"];
+const NUMS = ["age","spAge","wA","wS","pen","rent","sup","oth","cash","inv","ins","insX","mpfA","mpfS","prop","hkOtherV","dedRet","dedAcc","dedOth","famInc","famAst"];
+const CHKS = ["nonkin","spEarly","hkSelf","hkOther","cssa","da","famEx","hasLump"];
 let S = 0, MAR = 0, OTHERS = [];
 
 const v = id => { const x = parseFloat($("#" + id).value); return isFinite(x) && x > 0 ? x : 0; };
@@ -673,6 +699,7 @@ function layout(){
   $("#f_famEx").hidden = !(S !== 2 && has("age") && agesNow.some(a => a < 60));
   ["#f_famHead","#f_famInc","#f_famAst"].forEach(s => $(s).hidden = !OTHERS.length);
   $("#f_hkOtherV").hidden = !c("hkOther");
+  $("#f_lump").hidden = !c("hasLump");
   $("#l_oth").textContent = S === 2 ? "其他一同申請公屋的家人" : "其他公屋戶籍成員";
   $("#h_oth").textContent = S === 2 ? "例如一同上樓的子女、孫。只計入公屋，不計入長生津。" : "同一單位戶籍內的子女、孫等。只計入公屋，不計入長生津。";
 }
@@ -689,8 +716,19 @@ function gather(){
     cash: v("cash"), inv: v("inv"), ins: v("ins"), insX: Math.min(v("insX"), v("ins")), insP: v("ins") - Math.min(v("insX"), v("ins")), mpfA: v("mpfA"), mpfS: MAR ? v("mpfS") : 0, prop: v("prop"),
     hkSelf, hkOther, hkOtherV: hkOther ? v("hkOtherV") : 0, famInc: others.length ? v("famInc") : 0, famAst: others.length ? v("famAst") : 0,
     nonkin: S === 2 && others.length > 0 && c("nonkin"), spEarly: c("spEarly"), yrs: $("#yrs").value,
-    cssa: S === 1 && c("cssa"), da: S === 1 && c("da"), famEx: S !== 2 && c("famEx") && !$("#f_famEx").hidden };
+    cssa: S === 1 && c("cssa"), da: S === 1 && c("da"), famEx: S !== 2 && c("famEx") && !$("#f_famEx").hidden,
+    ...lumps() };
 }
+/* 一筆過款項：屬存款／投資嘅一部分，合計唔可以多過存款加投資 */
+function lumps(){
+  if (!c("hasLump")) return { dedRet: 0, dedAcc: 0, dedOth: 0 };
+  let room = v("cash") + v("inv");
+  const take = x => { const y = Math.min(x, room); room -= y; return y; };
+  const dedAcc = take(v("dedAcc")), dedRet = take(v("dedRet")), dedOth = take(v("dedOth"));
+  return { dedRet, dedAcc, dedOth };
+}
+/* 公屋可扣除嘅一筆過款項：申請只限意外受傷喪失工作能力賠償（HD274 第 4.4.2(b) 段）；富戶申報加埋退休金、家人離世或危疾賠償 */
+const prhDed = d => S === 2 ? d.dedAcc : d.dedRet + d.dedAcc + d.dedOth;
 
 function oalaCalc(d){
   const L = MAR ? OALA.couple : OALA.single;
@@ -715,7 +753,7 @@ function items(d){
   add("inc", "長俸、退休金、年金", d.pen, d.pen, "", d.pen, "");
   add("inc", "收租", d.rent, d.rent, "", d.rent * 0.8, "再扣 20% 開支");
   add("inc", "不同住子女、親友給的錢", d.sup, null, "親友資助不計", d.sup, "");
-  add("inc", "利息、股息", d.oth, null, "入息定義沒有列出", d.oth, "");
+  add("inc", "利息、股息、保單紅利", d.oth, null, "入息定義沒有列出", d.oth, "");
   add("inc", "其他家人入息", d.famInc, null, "只看長者及配偶", d.famInc, "");
   add("ast", "現金及銀行存款", d.cash, d.cash, "", d.cash, "");
   add("ast", "股票、基金、債券、金條", d.inv, d.inv, "", d.inv, "");
@@ -726,15 +764,20 @@ function items(d){
   add("ast", "其他物業、內地或海外物業", d.prop, d.prop, "", d.prop, "");
   add("ast", "非自住香港住宅物業", d.hkOtherV, d.hkOtherV, "", null, "擁有已不符合");
   add("ast", "其他家人資產", d.famAst, null, "只看長者及配偶", d.famAst, "");
+  const ded = (label, val, ok, whyNo) => { if (val) R.push({k: "ast", label: "減：" + label, val, ded: true, o: null, oWhy: "長生津照計", p: ok ? -val : null, pWhy: ok ? "" : whyNo}); };
+  ded("一筆過退休金", d.dedRet, S !== 2, "申請不設扣除");
+  ded("意外受傷賠償", d.dedAcc, true, "");
+  ded("家人離世或危疾賠償", d.dedOth, S !== 2, "申請不設扣除");
   return R;
 }
 const prhExempt = d => S !== 2 && (d.ages.every(a => a >= 60) || d.famEx);
 function breakdown(d, side){
   const R = items(d), key = side === "o" ? "o" : "p", whyK = key + "Why";
   if (!R.length) return "";
+  const neg = x => x < 0 ? "−" + money(-x) : money(x);
   const rows = k => R.filter(r => r.k === k).map(r => r[key] === null
-    ? `<tr class="out"><td>${r.label}<span class="why-s">填 ${money(r.val)}</span></td><td class="amt">不計・${r[whyK]}</td></tr>`
-    : `<tr><td>${r.label}${r[whyK] ? `<span class="why-s">填 ${money(r.val)}，${r[whyK]}</span>` : ""}</td><td class="amt">${money(r[key])}</td></tr>`).join("");
+    ? `<tr class="out"><td>${r.label}<span class="why-s">填 ${money(r.val)}</span></td><td class="amt">${r.ded ? "不扣除" : "不計"}・${r[whyK]}</td></tr>`
+    : `<tr><td>${r.label}${r[whyK] ? `<span class="why-s">填 ${money(r.val)}，${r[whyK]}</span>` : ""}</td><td class="amt">${neg(r[key])}</td></tr>`).join("");
   const tot = k => R.filter(r => r.k === k && r[key] !== null).reduce((s, r) => s + r[key], 0);
   const part = (k, name) => R.some(r => r.k === k) ? `<tr class="sec"><td colspan="2">${name}</td></tr>${rows(k)}<tr class="tot"><td>${name}合計</td><td class="amt">${money(tot(k))}</td></tr>` : "";
   return `<details class="bd"><summary>計入了甚麼</summary><table>${part("inc", "每月入息")}${part("ast", "資產")}</table></details>`;
@@ -743,7 +786,7 @@ function printTable(d){
   const R = items(d);
   if (!R.length) return "";
   const ex = prhExempt(d);
-  const cell = (r, key) => key === "p" && ex ? "毋須申報" : r[key] === null ? "不計" : money(r[key]);
+  const cell = (r, key) => key === "p" && ex ? "毋須申報" : r[key] === null ? (r.ded ? "不扣除" : "不計") : r[key] < 0 ? "−" + money(-r[key]) : money(r[key]);
   const rows = k => R.filter(r => r.k === k).map(r => `<tr><td>${r.label}</td><td class="amt">${money(r.val)}</td><td class="amt">${cell(r, "o")}</td><td class="amt">${cell(r, "p")}</td></tr>`).join("");
   const part = (k, name) => R.some(r => r.k === k) ? `<tr class="sec"><td colspan="4">${name}</td></tr>${rows(k)}` : "";
   return `<div class="print-only"><h3>填寫的資料及兩邊計入金額</h3><div class="tbl-wrap"><table><thead><tr><th>項目</th><th>填寫</th><th>長生津計入</th><th>公屋計入</th></tr></thead><tbody>${part("inc", "每月入息")}${part("ast", "資產")}</tbody></table></div></div>`;
@@ -751,7 +794,7 @@ function printTable(d){
 
 function prhAssets(d){
   const spWd = MAR && (d.sp >= 65 || d.spEarly);
-  return d.cash + d.inv + d.ins + d.mpfA + (spWd ? d.mpfS : 0) + d.prop + d.famAst;
+  return d.cash + d.inv + d.ins + d.mpfA + (spWd ? d.mpfS : 0) + d.prop + d.famAst - prhDed(d);
 }
 const idx = n => Math.min(n, 10) - 1;
 
@@ -766,9 +809,9 @@ function prhApply(d, ages){
 }
 function scheme(ages){
   const n = ages.length;
-  if (n === 1) return ages[0] >= 58 ? { k: "高齡單身人士優先配屋計劃", d: "遞表時年滿 58 歲，配屋時須年滿 60 歲。" } : null;
-  if (ages.every(a => a >= 58)) return { k: "「共享頤年」優先配屋計劃", d: "兩位或以上年滿 58 歲人士（可包括非親屬）一同申請，配屋時全部須年滿 60 歲。家庭申請（例如夫婦）如全部成員年滿 60 歲並符合資格，亦會自動轉為此計劃（HD274 第 2.3.7、2.5 段）。" };
-  if (ages.some(a => a >= 60) && ages.some(a => a >= 18)) return { k: "「天倫樂」優先配屋計劃", d: "與年滿 60 歲的長者同住（或分別入住兩個就近單位），比一般家庭提早 6 個月處理。" };
+  if (n === 1) return ages[0] >= 58 ? { type: "eld1", k: "長者單身：高齡單身人士優先配屋計劃", d: "遞表時年滿 58 歲，配屋時須年滿 60 歲。" } : null;
+  if (ages.every(a => a >= 58)) return { type: "eldall", k: "兩位或以上長者：「共享頤年」優先配屋計劃", d: "兩位或以上年滿 58 歲人士（可包括非親屬）一同申請，配屋時全部須年滿 60 歲。家庭申請（例如夫婦）如全部成員年滿 60 歲並符合資格，亦會自動轉為此計劃（HD274 第 2.3.7、2.5 段）。" };
+  if (ages.some(a => a >= 60) && ages.some(a => a >= 18)) return { type: "eldfam", k: "長者與家人同住：「天倫樂」優先配屋計劃", d: "與年滿 60 歲的長者同住（或分別入住兩個就近單位），比一般家庭提早 6 個月處理。" };
   return null;
 }
 
@@ -783,6 +826,16 @@ function meter(label, val, lim){
 const box = (cls, t, vv, s, extra) => `<div class="check ${cls}"><div class="t">${t}</div><div class="v">${vv}</div>${s ? `<p class="s">${s}</p>` : ""}${extra || ""}</div>`;
 const EMO = { "長生津": "<i class=mk-ic-cash aria-hidden=true></i>", "公屋": "<i class=mk-ic-home aria-hidden=true></i>" };
 const col = (title, sub, body) => `<div class="col"><div class="col-h"><h3>${EMO[title] ? EMO[title] + " " : ""}${title}</h3><small>${sub}</small></div><div class="col-b">${body}</div></div>`;
+/* 結果欄底連去指南（新分頁）；列印唔印 */
+const more = links => `<div class="more"><span class="k">想了解更多</span>${links.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${t} →</a>`).join("")}</div>`;
+/* 大約要等多久：房屋局平均輪候時間（過去 12 個月獲安排上樓者） */
+function waitBox(sch, n){
+  const note = `房屋局數字，截至 ${WAIT.asOf}，是過去 12 個月獲安排上樓者的平均數，實際時間視乎選區及家庭人數。`;
+  if (n === 1 && !sch) return box("info", "大約要等多久", "按分數排隊", "非長者單身按「配額及計分制」的分數排隊，沒有平均輪候年期；年滿 58 歲可改以長者單身申請。");
+  if (sch && sch.type === "eld1") return box("info", "大約要等多久", `約 ${WAIT.eldComp} 年`, `長者一人申請者的綜合輪候時間（包括「簡約公屋」）；只計傳統公屋約 ${WAIT.eldTrad} 年。${note}`);
+  const extra = sch && sch.type === "eldfam" ? "「天倫樂」約比一般家庭提早 6 個月處理。" : "";
+  return box("info", "大約要等多久", `約 ${WAIT.comp} 年`, `一般申請者的綜合輪候時間（包括「簡約公屋」）；只計傳統公屋約 ${WAIT.trad} 年。${extra}${note}`);
+}
 const list = items => items.length ? `<ul class="why">${items.join("")}</ul>` : "";
 const li = (html, diff) => `<li${diff ? ' class="diff"' : ""}>${html}</li>`;
 
@@ -814,11 +867,13 @@ function oalaColumn(d){
   if (d.sup) why.push(li(`不同住子女、親友給的 <b class="num">${money(d.sup)}</b> 社署<b>不計入息</b>，但儲起來的部分會變成資產。`, true));
   if (MAR && r.spU65 && (d.mpfS || d.wS)) why.push(li("配偶未滿 65 歲：其強積金權益<b>豁免</b>計資產，每月強制性供款亦不計入息。", true));
   if (d.mpfA) why.push(li(`長者本人的強積金 <b class="num">${money(d.mpfA)}</b> 計資產（年滿 65 歲可提取）。`));
-  if (d.oth) why.push(li(`利息、股息 <b class="num">${money(d.oth)}</b> 不計入息：社署入息定義沒有列出（存款、股票本身已計資產）。如有疑問請向社署確認。`, true));
+  if (d.oth) why.push(li(`利息、股息、保單紅利 <b class="num">${money(d.oth)}</b> 不計入息：社署入息定義沒有列出（存款、股票本身已計資產）。如有疑問請向社署確認。`, true));
   if (d.others.length) why.push(li("同住子女等家人的入息和資產<b>不計</b>：長生津只看長者本人及配偶。"));
   if (S === 2) why.push(li("獲編配公屋本身不影響長生津，但地址改變要通知社署。"));
   if (S === 3) why.push(li("社署會隨機抽查覆檢；入息、資產超出限額或婚姻狀況改變，要即時申報。"));
-  return col("長生津", `${title}・${unit}・限額 ${OALA.asOf}起`, main + (why.length ? `<p class="sub-h">原因</p>${list(why)}` : "") + breakdown(d, "o"));
+  if (d.dedRet || d.dedAcc || d.dedOth) why.push(li(`一筆過退休金或賠償共 <b class="num">${money(d.dedRet + d.dedAcc + d.dedOth)}</b> 仍在存款或投資之中，長生津照計資產（社署豁免項目沒有列出）。`, true));
+  return col("長生津", `${title}・${unit}・限額 ${OALA.asOf}起`, main + (why.length ? `<p class="sub-h">原因</p>${list(why)}` : "") + breakdown(d, "o")
+    + more(S === 1 ? [[GUIDE.oala + "#eligibility", "長生津申請資格"], [GUIDE.oala + "#process", "長生津申請流程"]] : [[GUIDE.oala + "#review", "獲批之後的定期審查"], [GUIDE.oala + "#declare", "長生津申報要求"]]));
 }
 
 /* ---------- 公屋欄 ---------- */
@@ -830,7 +885,7 @@ function prhApplyColumn(d){
   const sch = scheme(d.ages);
   // 遞表時：現時年齡；詳細審查／配屋時：長者計劃成員須已滿 60 歲
   const now = prhApply(d, d.ages);
-  const laterAges = d.ages.map(a => sch && sch.k !== "「天倫樂」優先配屋計劃" && a >= 58 && a < 60 ? 60 : a);
+  const laterAges = d.ages.map(a => sch && sch.type !== "eldfam" && a >= 58 && a < 60 ? 60 : a);
   const later = prhApply(d, laterAges);
   const two = laterAges.some((a, i) => a !== d.ages[i]);
   const pmsg = "由簽署申請表當日至配屋後簽新租約，全部成員不可擁有任何香港住宅物業（包括自住、與人共有、已簽臨時買賣合約）。";
@@ -853,8 +908,9 @@ function prhApplyColumn(d){
     }
   }
   if (sch) body += box("info", "可用的長者優先安排", sch.k, sch.d);
-  else if (d.n === 1) body += box("info", "申請類別", "非長者一人申請", "未滿 58 歲的一人申請，按「配額及計分制」排隊；年滿 58 歲可改用高齡單身人士優先配屋計劃（HD274 第 2.4.2 段）。");
-  else body += box("info", "申請類別", "一般家庭申請", "按登記日期排隊；有成員年滿 60 歲可考慮「天倫樂」優先配屋計劃。");
+  else if (d.n === 1) body += box("info", "申請類別", "非長者單身：配額及計分制", "未滿 58 歲的一人申請，按「配額及計分制」排隊；年滿 58 歲可改用高齡單身人士優先配屋計劃（HD274 第 2.4.2 段）。");
+  else body += box("info", "申請類別", "一般家庭", "按登記日期排隊；有成員年滿 60 歲可考慮「天倫樂」優先配屋計劃。");
+  body += waitBox(sch, d.n);
   const why = [];
   if (now.prop) why.push(li((d.hkSelf ? "長生津豁免的自住物業，" : "") + "在公屋申請一律<b>不容許</b>擁有。", true));
   if (d.ins) why.push(li(`保單現金價值 <b class="num">${money(d.ins)}</b> 房委會<b>計</b>資產（儲蓄或投資保險的保單價值，連紅利利息）；長生津只豁免有保障成份的保單。`, true));
@@ -862,11 +918,14 @@ function prhApplyColumn(d){
   why.push(li("每月領取的長生津<b>不計入</b>公屋入息（申請須知 HD274 第 4.4.1(b) 段）。"));
   if (MAR && d.mpfS && !(d.sp >= 65 || d.spEarly)) why.push(li("配偶的強積金未可提取，暫不計資產；可提取後（65 歲，或 60 歲提早退休）便要計。"));
   if (d.mpfA) why.push(li(`長者本人的強積金可隨時提取，計資產 <b class="num">${money(d.mpfA)}</b>。已提取的強積金或一筆過退休金當存款計，申請公屋不設扣除（HD274 第 4.4.2 段）。`));
+  if (d.dedAcc) why.push(li(`意外受傷喪失工作能力的一筆過賠償 <b class="num">${money(d.dedAcc)}</b> 可從資產扣除，須保留證明文件（HD274 第 4.4.2(b) 段）。`));
+  if (d.dedRet || d.dedOth) why.push(li(`一筆過退休金、家人離世或危疾賠償共 <b class="num">${money(d.dedRet + d.dedOth)}</b> 申請公屋<b>不可</b>扣除；住進公屋後的富戶申報才可扣除。`, true));
   if (d.wA || d.wS) why.push(li("工作收入已扣強制性強積金供款（5%，上限 $1,500）；65 歲或以上毋須供款，不扣。"));
   if (d.rent) why.push(li("收租再扣 20% 開支後計入息。"));
-  if (d.oth) why.push(li(`利息、股息 <b class="num">${money(d.oth)}</b> 房委會計入息；長生津則不計。`, true));
+  if (d.oth) why.push(li(`利息、股息、保單紅利 <b class="num">${money(d.oth)}</b> 房委會計入息；長生津則不計。`, true));
   why.push(li("由遞表到簽租約都要一直符合限額，限額每年 4 月更新，詳細審查時按當時限額計。"));
-  return col("公屋", `申請輪候及配屋前詳細審查・限額 ${PRH.asOf}`, body + `<p class="sub-h">原因</p>${list(why)}` + breakdown(d, "p"));
+  return col("公屋", `申請輪候及配屋前詳細審查・限額 ${PRH.asOf}`, body + `<p class="sub-h">原因</p>${list(why)}` + breakdown(d, "p")
+    + more([[GUIDE.prh + "#types", "公屋申請類別及長者優先計劃"], [GUIDE.prh + "#process", "公屋申請流程及詳細資格審查"]]));
 }
 function prhTenantColumn(d){
   const n = d.n, i = idx(n);
@@ -892,14 +951,16 @@ function prhTenantColumn(d){
     body += wellOff(inc, ast, n, i, all55, "富戶政策評估", prop);
   }
   if (!exempt) {
-    if (d.oth) why.push(li(`利息、股息 <b class="num">${money(d.oth)}</b> 房委會計入息；長生津不計。`, true));
+    if (d.oth) why.push(li(`利息、股息、保單紅利 <b class="num">${money(d.oth)}</b> 房委會計入息；長生津不計。`, true));
     if (d.ins) why.push(li(`保單現金價值 <b class="num">${money(d.ins)}</b> 富戶申報<b>要計</b>資產（有現金價值的保險，按申報月最後一日價值）；長生津只豁免有保障成份的保單。`, true));
     if (d.sup) why.push(li(`不同住子女、親友給的 <b class="num">${money(d.sup)}</b> 房委會計入息；長生津不計。`, true));
     if (d.mpfA || d.mpfS) why.push(li("可隨時提取的強積金計資產；已收取的一筆過退休金可從資產扣除（HD1119C 註八）。"));
+    if (prhDed(d)) why.push(li(`一筆過退休金及賠償共 <b class="num">${money(prhDed(d))}</b> 已從資產扣除（HD1119C 註八、註九），須保留證明文件；長生津則照計。`, true));
     if (all55 && n <= 3) why.push(li(`全部成員年逾 55 歲的 ${n} 人家庭，資產遷出界線為 <b class="num">${money(PRH.wo55Ast)}</b>。`));
     why.push(li("富戶政策下租金級別只看入息；資產只要不超過遷出界線，便不會加租。"));
   }
-  return col("公屋", `住戶申報・${sub}`, body + `<p class="sub-h">原因</p>${list(why)}` + (exempt ? "" : breakdown(d, "p")));
+  return col("公屋", `住戶申報・${sub}`, body + `<p class="sub-h">原因</p>${list(why)}` + (exempt ? "" : breakdown(d, "p"))
+    + more([[GUIDE.prh + "#review", "入住後的申報時間表"], [GUIDE.prh + "#declare", "要申報甚麼、以哪段時間計"]]));
 }
 function wellOff(inc, ast, n, i, all55, label, prop){
   const L = PRH.inc[i], ratio = inc / L;
@@ -929,7 +990,7 @@ function diffBox(d){
   if (d.insP) items.push(li(`<b>有保障成份的保單現金價值 ${money(d.insP)}</b>：社署不計，房委會計。`, true));
   if (d.hkSelf) items.push(li("<b>自住香港物業</b>：長生津豁免，申請公屋則不可擁有。", true));
   if (d.sup) items.push(li(`<b>子女親友資助 ${money(d.sup)}</b>：社署不計入息，房委會計。`, true));
-  if (d.oth) items.push(li(`<b>利息、股息 ${money(d.oth)}</b>：社署入息定義沒有列出（不計），房委會計入息。`, true));
+  if (d.oth) items.push(li(`<b>利息、股息、保單紅利 ${money(d.oth)}</b>：社署入息定義沒有列出（不計），房委會計入息。`, true));
   if (MAR && d.mpfS) items.push(li("<b>配偶強積金</b>：社署在配偶未滿 65 歲時豁免；房委會看是否已可提取。", true));
   if (d.others.length) items.push(li("<b>同住家人</b>：長生津不計，公屋計入全戶入息資產。", true));
   if (!items.length) return "";
@@ -973,7 +1034,13 @@ function kpis(d){
   const card = (emo, name, r) => `<div class="mk-kpi" style="--c:${C[r.cls]}"><div class="mk-kpi-t">${emo} ${name}</div><div class="mk-kpi-v txt">${r.v}</div><div class="mk-kpi-s"><span class="mk-rate ${r.cls}">${PILL[r.cls]}</span>${r.t !== "結果" ? `<span>${r.t}</span>` : ""}</div></div>`;
   $("#out").insertAdjacentHTML("afterbegin", `<div class="mk-kpis">
     <div class="mk-kpi"><div class="mk-kpi-t"><i class=mk-ic-pig-money aria-hidden=true></i>每月可領</div><div class="mk-kpi-v">${pay[0]}</div><div class="mk-kpi-s">${pay[1]}</div></div>
-    ${card("<i class=mk-ic-cash aria-hidden=true></i>", "長生津", R[0])}${card("<i class=mk-ic-home aria-hidden=true></i>", "公屋", R[1])}</div>`);
+    ${card("<i class=mk-ic-cash aria-hidden=true></i>", "長生津", R[0])}${card("<i class=mk-ic-home aria-hidden=true></i>", "公屋", R[1])}${waitKpi(cols[1])}</div>`);
+}
+/* 情況 ② 加第四張卡：由公屋欄「大約要等多久」抽出嚟 */
+function waitKpi(col){
+  const w = [...col.querySelectorAll(".check")].find(k => k.querySelector(".t").textContent === "大約要等多久");
+  if (!w) return "";
+  return `<div class="mk-kpi"><div class="mk-kpi-t"><i class=mk-ic-hourglass aria-hidden=true></i>大約要等多久</div><div class="mk-kpi-v txt">${w.querySelector(".v").textContent}</div><div class="mk-kpi-s">房屋局平均數，截至 ${WAIT.asOf}</div></div>`;
 }
 
 /* ---------- 每段小計（只係將已填數字加埋，唔代表兩邊實際計法） ---------- */
