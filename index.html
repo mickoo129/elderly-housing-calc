@@ -262,6 +262,7 @@ body{--c:var(--mk-brand);--c-ink:var(--mk-brand-ink);--c-soft:var(--mk-bg)}
 body.s1{--c:var(--mk-cat-1);--c-ink:var(--mk-cat-1-ink);--c-soft:var(--mk-cat-1-soft)}
 body.s2{--c:var(--mk-cat-2);--c-ink:var(--mk-cat-2-ink);--c-soft:var(--mk-cat-2-soft)}
 body.s3{--c:var(--mk-cat-3);--c-ink:var(--mk-cat-3-ink);--c-soft:var(--mk-cat-3-soft)}
+body.s4{--c:var(--mk-cat-4);--c-ink:var(--mk-cat-4-ink);--c-soft:var(--mk-cat-4-soft)}
 main{background:var(--c-soft);padding:0 0 40px;min-height:60vh}
 .band{height:4px;background:var(--c)}
 h1,h2,h3,h4{margin:0;line-height:1.3;color:var(--mk-deep)}
@@ -283,7 +284,7 @@ a{color:var(--mk-brand-ink)}
 .step-h p{flex-basis:100%;margin:2px 0 0;color:var(--mk-muted);font-size:14.5px}
 
 /* 情況選擇卡 */
-.sits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .sit{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--mk-ink);background:var(--mk-surface);border:1.5px solid var(--mk-line);border-top:4px solid var(--c);border-radius:14px;padding:14px 16px;cursor:pointer;min-width:0}
 .sit:hover{border-color:var(--c);border-top-color:var(--c)}
 .sit .k{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--c-ink)}
@@ -501,6 +502,7 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
       <button type="button" class="mk-tab mk-cat-1" data-s="1">① 住公屋，想申請長生津</button>
       <button type="button" class="mk-tab mk-cat-2" data-s="2">② 領長生津，想申請公屋</button>
       <button type="button" class="mk-tab mk-cat-3" data-s="3">③ 住公屋又領長生津</button>
+      <button type="button" class="mk-tab mk-cat-4" data-s="4">④ 兩樣都想申請</button>
     </nav>
     <div class="mk-actions">
       <button type="button" class="mk-share-btn" onclick="shareScheme()">分享<span class="mk-long">呢個方案</span></button>
@@ -526,6 +528,7 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
       <button type="button" class="sit mk-cat-1" data-s="1" aria-pressed="false"><span class="k"><span class="mk-dot"></span>情況 ①</span><b>住公屋，想申請長生津</b><span class="d">看長生津能否批出，以及公屋住戶申報會否受影響。</span></button>
       <button type="button" class="sit mk-cat-2" data-s="2" aria-pressed="false"><span class="k"><span class="mk-dot"></span>情況 ②</span><b>領長生津，想申請公屋</b><span class="d">看遞表及配屋前詳細審查是否符合，可用哪個長者優先計劃。</span></button>
       <button type="button" class="sit mk-cat-3" data-s="3" aria-pressed="false"><span class="k"><span class="mk-dot"></span>情況 ③</span><b>住公屋又領長生津</b><span class="d">定期申報（住戶申報／富戶政策）及長生津覆檢。</span></button>
+      <button type="button" class="sit mk-cat-4" data-s="4" aria-pressed="false"><span class="k"><span class="mk-dot"></span>情況 ④</span><b>兩樣都未有，想一次過申請</b><span class="d">未住公屋、未領長生津（例如住私樓、劏房或與子女同住）：同時看長生津及公屋申請是否符合。</span></button>
     </div>
   </section>
 
@@ -707,6 +710,10 @@ const mpfDed = (w, age) => (age >= 65 || age < 18 || w < 7100) ? 0 : Math.min(w 
 const near = (val, lim) => val <= lim && val >= lim * 0.9; // 接近上限（10% 以內，跟 MKPA 標準上限對照條）
 
 /* ---------- 介面 ---------- */
+/* 情況：1 住公屋申請長生津；2 領長生津申請公屋；3 兩樣都有；4 兩樣都想申請
+   OA = 長生津用「申請」計法（1、4）；PA = 公屋用「申請」計法（2、4），否則係住戶申報 */
+const OA = () => S === 1 || S === 4;
+const PA = () => S === 2 || S === 4;
 function setSit(s, scroll){
   S = s;
   document.body.className = s ? "s" + s : "";
@@ -731,16 +738,16 @@ function layout(){
   $$(".f-sp").forEach(e => e.hidden = !MAR);
   const sp = v("spAge");
   $("#f_spEarly").hidden = !(MAR && has("spAge") && sp >= 60 && sp < 65);
-  $("#f_yrs").hidden = S === 2;
-  $("#f_nonkin").hidden = !(S === 2 && OTHERS.length);
-  $("#f_cssa").hidden = S !== 1;
+  $("#f_yrs").hidden = PA();
+  $("#f_nonkin").hidden = !(PA() && OTHERS.length);
+  $("#f_cssa").hidden = !OA();
   const agesNow = [v("age")].concat(MAR && has("spAge") ? [sp] : [], OTHERS.map(a => parseFloat(a)).filter(a => isFinite(a)));
-  $("#f_famEx").hidden = !(S !== 2 && has("age") && agesNow.some(a => a < 60));
+  $("#f_famEx").hidden = !(!PA() && has("age") && agesNow.some(a => a < 60));
   ["#f_famHead","#f_famInc","#f_famAst"].forEach(s => $(s).hidden = !OTHERS.length);
   $("#f_hkOtherV").hidden = !c("hkOther");
   $("#f_lump").hidden = !c("hasLump");
-  $("#l_oth").textContent = S === 2 ? "其他一同申請公屋的家人" : "其他公屋戶籍成員";
-  $("#h_oth").textContent = S === 2 ? "例如一同上樓的子女、孫。只計入公屋，不計入長生津。" : "同一單位戶籍內的子女、孫等。只計入公屋，不計入長生津。";
+  $("#l_oth").textContent = PA() ? "其他一同申請公屋的家人" : "其他公屋戶籍成員";
+  $("#h_oth").textContent = PA() ? "例如一同上樓的子女、孫。只計入公屋，不計入長生津。" : "同一單位戶籍內的子女、孫等。只計入公屋，不計入長生津。";
 }
 
 /* ---------- 計算 ---------- */
@@ -754,8 +761,8 @@ function gather(){
   return { age, sp, spOk: !MAR || has("spAge"), others, ages, n, wA, wS, pen: v("pen"), rent: v("rent"), sup: v("sup"), oth: v("oth"),
     cash: v("cash"), inv: v("inv"), ins: v("ins"), insX: Math.min(v("insX"), v("ins")), insP: v("ins") - Math.min(v("insX"), v("ins")), mpfA: v("mpfA"), mpfS: MAR ? v("mpfS") : 0, prop: v("prop"),
     hkSelf, hkOther, hkOtherV: hkOther ? v("hkOtherV") : 0, famInc: others.length ? v("famInc") : 0, famAst: others.length ? v("famAst") : 0,
-    nonkin: S === 2 && others.length > 0 && c("nonkin"), spEarly: c("spEarly"), yrs: $("#yrs").value,
-    cssa: S === 1 && c("cssa"), da: S === 1 && c("da"), famEx: S !== 2 && c("famEx") && !$("#f_famEx").hidden,
+    nonkin: PA() && others.length > 0 && c("nonkin"), spEarly: c("spEarly"), yrs: $("#yrs").value,
+    cssa: OA() && c("cssa"), da: OA() && c("da"), famEx: !PA() && c("famEx") && !$("#f_famEx").hidden,
     ...lumps() };
 }
 /* 一筆過款項：屬存款／投資嘅一部分，合計唔可以多過存款加投資 */
@@ -767,7 +774,7 @@ function lumps(){
   return { dedRet, dedAcc, dedOth };
 }
 /* 公屋可扣除嘅一筆過款項：申請只限意外受傷喪失工作能力賠償（HD274 第 4.4.2(b) 段）；富戶申報加埋退休金、家人離世或危疾賠償 */
-const prhDed = d => S === 2 ? d.dedAcc : d.dedRet + d.dedAcc + d.dedOth;
+const prhDed = d => PA() ? d.dedAcc : d.dedRet + d.dedAcc + d.dedOth;
 
 function oalaCalc(d){
   const L = MAR ? OALA.couple : OALA.single;
@@ -804,12 +811,12 @@ function items(d){
   add("ast", "非自住香港住宅物業", d.hkOtherV, d.hkOtherV, "", null, "擁有已不符合");
   add("ast", "其他家人資產", d.famAst, null, "只看長者及配偶", d.famAst, "");
   const ded = (label, val, ok, whyNo) => { if (val) R.push({k: "ast", label: "減：" + label, val, ded: true, o: null, oWhy: "長生津照計", p: ok ? -val : null, pWhy: ok ? "" : whyNo}); };
-  ded("一筆過退休金", d.dedRet, S !== 2, "申請不設扣除");
+  ded("一筆過退休金", d.dedRet, !PA(), "申請不設扣除");
   ded("意外受傷賠償", d.dedAcc, true, "");
-  ded("家人離世或危疾賠償", d.dedOth, S !== 2, "申請不設扣除");
+  ded("家人離世或危疾賠償", d.dedOth, !PA(), "申請不設扣除");
   return R;
 }
-const prhExempt = d => S !== 2 && (d.ages.every(a => a >= 60) || d.famEx);
+const prhExempt = d => !PA() && (d.ages.every(a => a >= 60) || d.famEx);
 function breakdown(d, side){
   const R = items(d), key = side === "o" ? "o" : "p", whyK = key + "Why";
   if (!R.length) return "";
@@ -891,18 +898,18 @@ const li = (html, diff) => `<li${diff ? ' class="diff"' : ""}>${html}</li>`;
 /* ---------- 長生津欄 ---------- */
 function oalaColumn(d){
   const r = oalaCalc(d);
-  const title = S === 1 ? "申請長生津" : S === 2 ? "繼續領取長生津" : "長生津覆檢";
+  const title = OA() ? "申請長生津" : S === 2 ? "繼續領取長生津" : "長生津覆檢";
   const unit = MAR ? "夫婦合併計算" : "單身人士";
   let main;
   const meters = `<div class="meter">${meter("入息", r.inc, r.L.inc)}${meter("資產", r.ast, r.L.ast)}</div>`;
   if (!r.ageOk) main = box("bad", "結果", "未符合年齡", "長生津須年滿 65 歲。", meters);
   else if (r.incOk && r.astOk) {
     const nr = near(r.inc, r.L.inc) || near(r.ast, r.L.ast);
-    main = box(nr ? "warn" : "ok", "結果", (S === 1 ? "初步符合資格" : "初步可繼續領取") + (nr ? "，但接近上限" : ""),
+    main = box(nr ? "warn" : "ok", "結果", (OA() ? "初步符合資格" : "初步可繼續領取") + (nr ? "，但接近上限" : ""),
       `每月 <b class="num">${money(OALA.rate)}</b>${MAR && d.sp >= 65 ? "；配偶年滿 65 歲亦可各自申領" : ""}。` + (nr ? "離上限不足 10%，入息或資產稍增便會超出。" : ""), meters);
   }
-  else main = box("bad", "結果", S === 1 ? "初步不符合" : "超出限額",
-    (!r.incOk && !r.astOk ? "入息和資產都超出" : !r.incOk ? "入息超出" : "資產超出") + "長生津上限" + (S === 1 ? "。" : "，須即時通知社署。"), meters);
+  else main = box("bad", "結果", OA() ? "初步不符合" : "超出限額",
+    (!r.incOk && !r.astOk ? "入息和資產都超出" : !r.incOk ? "入息超出" : "資產超出") + "長生津上限" + (OA() ? "。" : "，須即時通知社署。"), meters);
   if (r.ageOk && !(r.incOk && r.astOk)) main += d.age >= 70
     ? box("info", "另一選擇", "可改申請生果金", `生果金（高齡津貼）每月 <b class="num">${money(OALA.oaa)}</b>，年滿 70 歲可申請，不設入息及資產審查；不可與長生津同時領取。`)
     : box("info", "另一選擇", "70 歲起可申請生果金", `生果金（高齡津貼）每月 <b class="num">${money(OALA.oaa)}</b>，不設入息及資產審查，年滿 70 歲可申請。`);
@@ -918,16 +925,16 @@ function oalaColumn(d){
   if (d.mpfA) why.push(li(`長者本人的強積金 <b class="num">${money(d.mpfA)}</b> 計資產（年滿 65 歲可提取）。`));
   if (d.oth) why.push(li(`利息、股息、保單紅利 <b class="num">${money(d.oth)}</b> 不計入息：社署入息定義沒有列出（存款、股票本身已計資產）。如有疑問請向社署確認。`, true));
   if (d.others.length) why.push(li("同住子女等家人的入息和資產<b>不計</b>：長生津只看長者本人及配偶。"));
-  if (S === 2) why.push(li("獲編配公屋本身不影響長生津，但地址改變要通知社署。"));
+  if (PA()) why.push(li(S === 4 ? "先申請長生津不會影響公屋：每月領取的長生津不計入公屋入息。日後獲編配公屋，地址改變要通知社署。" : "獲編配公屋本身不影響長生津，但地址改變要通知社署。"));
   if (S === 3) why.push(li("社署會隨機抽查覆檢；入息、資產超出限額或婚姻狀況改變，要即時申報。"));
   if (d.dedRet || d.dedAcc || d.dedOth) why.push(li(`一筆過退休金或賠償共 <b class="num">${money(d.dedRet + d.dedAcc + d.dedOth)}</b> 仍在存款或投資之中，長生津照計資產（社署豁免項目沒有列出）。`, true));
   return col("長生津", `${title}・${unit}・限額 ${OALA.asOf}起`, main + (why.length ? `<p class="sub-h">原因</p>${list(why)}` : "") + breakdown(d, "o")
-    + more(S === 1 ? [[GUIDE.oala + "#eligibility", "長生津申請資格"], [GUIDE.oala + "#process", "長生津申請流程"]] : [[GUIDE.oala + "#review", "獲批之後的定期審查"], [GUIDE.oala + "#declare", "長生津申報要求"]]));
+    + more(OA() ? [[GUIDE.oala + "#eligibility", "長生津申請資格"], [GUIDE.oala + "#process", "長生津申請流程"]] : [[GUIDE.oala + "#review", "獲批之後的定期審查"], [GUIDE.oala + "#declare", "長生津申報要求"]]));
 }
 
 /* ---------- 公屋欄 ---------- */
 function prhColumn(d){
-  if (S === 2) return prhApplyColumn(d);
+  if (PA()) return prhApplyColumn(d);
   return prhTenantColumn(d);
 }
 function prhApplyColumn(d){
@@ -1042,14 +1049,14 @@ function diffBox(d){
   if (MAR && d.mpfS) items.push(li("<b>配偶強積金</b>：社署在配偶未滿 65 歲時豁免；房委會看是否已可提取。", true));
   if (d.others.length) items.push(li("<b>同住家人</b>：長生津不計，公屋計入全戶入息資產。", true));
   if (!items.length) return "";
-  const exempt = S !== 2 && (d.ages.every(a => a >= 60) || d.famEx);
-  return `<div class="diff-box"><h3>今次影響結果的計法差異</h3>${list(items)}${exempt ? '<p class="note" style="margin:8px 0 0">現時全戶豁免公屋入息資產申報，以上差異暫時不影響公屋；有不屬豁免類別的成員加入便會影響。</p>' : ""}</div>`;
+  const exempt = !PA() && (d.ages.every(a => a >= 60) || d.famEx);
+  return `<div class="diff-box"><h3>今次影響結果的計法差異</h3>${S === 4 ? '<p class="note" style="margin:0 0 8px">兩邊同時申請時，同一筆錢可能一邊計、一邊不計，所以有機會長生津符合、公屋不符合（或相反）。以下是今次影響結果的項目：</p>' : ""}${list(items)}${exempt ? '<p class="note" style="margin:8px 0 0">現時全戶豁免公屋入息資產申報，以上差異暫時不影響公屋；有不屬豁免類別的成員加入便會影響。</p>' : ""}</div>`;
 }
 
 function summaryText(d){
-  const sit = ["", "住公屋申請長生津", "領長生津申請公屋", "住公屋及領長生津（申報／覆檢）"][S];
+  const sit = ["", "住公屋申請長生津", "領長生津申請公屋", "住公屋及領長生津（申報／覆檢）", "未住公屋、未領長生津，兩樣都想申請"][S];
   const fam = (MAR ? `配偶 ${d.sp} 歲` : "單身") + (d.others.length ? `，另有 ${d.others.length} 位家人（${d.others.join("、")} 歲）` : "");
-  const yrs = S !== 2 ? `；${$("#yrs").selectedOptions[0].text}` : "";
+  const yrs = !PA() ? `；${$("#yrs").selectedOptions[0].text}` : "";
   return `<b>情況：</b>${sit}。<b>長者</b> ${d.age} 歲，${fam}${yrs}。`;
 }
 
@@ -1061,7 +1068,7 @@ function calc(){
   if (!has("age") || !d.spOk) { $("#out").innerHTML = `<p class="empty">請先填${!has("age") ? "長者本人年齡" : "配偶年齡"}。</p>`; updateMobar(); return; }
   $("#summary").innerHTML = summaryText(d);
   const alerts = [];
-  if (S !== 1 && d.age < 65) alerts.push(box("warn", "請檢查", "年齡與所選情況不符", "你選了「現領長生津」，但長者年齡未滿 65 歲（長生津 65 歲起）。請檢查年齡，或改選其他情況。"));
+  if (!OA() && d.age < 65) alerts.push(box("warn", "請檢查", "年齡與所選情況不符", "你選了「現領長生津」，但長者年齡未滿 65 歲（長生津 65 歲起）。請檢查年齡，或改選其他情況。"));
   if (MAR && d.sp < 18) alerts.push(box("warn", "請檢查", "配偶年齡", "配偶年齡似乎不正確，請檢查。"));
   $("#out").innerHTML = (alerts.length ? `<div class="alert">${alerts.join("")}</div>` : "") + `<div class="res-grid">${oalaColumn(d)}${prhColumn(d)}</div>${diffBox(d)}${printTable(d)}
     <p class="note">只作初步估算。長生津另須符合居港年期、不可同時領綜援；公屋另須符合入境權、居港年期等。數據更新後，再開分享連結會用新限額計算；要保存當日結果請用「列印 / 存 PDF」。</p>`;
@@ -1133,12 +1140,12 @@ function writeHash(){
   NUMS.forEach(id => { const x = $("#" + id).value.trim(); if (x !== "" && !$("#" + id).closest("[hidden]")) p.set(id, x); });
   CHKS.forEach(id => { if (c(id) && !$("#" + id).closest("[hidden]")) p.set(id, 1); });
   if (OTHERS.length) p.set("o", OTHERS.join("."));
-  if (S !== 2) p.set("yrs", $("#yrs").value);
+  if (!PA()) p.set("yrs", $("#yrs").value);
   history.replaceState(null, "", "#" + p.toString());
 }
 function readHash(){
   const p = new URLSearchParams(location.hash.slice(1));
-  const s = +p.get("s"); if (![1,2,3].includes(s)) return;
+  const s = +p.get("s"); if (![1,2,3,4].includes(s)) return;
   MAR = p.get("m") === "1" ? 1 : 0;
   NUMS.forEach(id => { if (p.has(id)) $("#" + id).value = p.get(id).replace(/[^\d.]/g, ""); });
   CHKS.forEach(id => { $("#" + id).checked = p.get(id) === "1"; });
