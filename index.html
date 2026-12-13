@@ -274,7 +274,7 @@ a{color:var(--mk-brand-ink)}
 .intro h1{font-size:clamp(24px,3.4vw,32px);font-weight:900}
 .intro p{color:var(--mk-muted);max-width:760px;margin-top:8px}
 .asof{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.asof span{font-size:13px;background:var(--mk-surface);border:1px solid var(--mk-line);border-radius:999px;padding:3px 12px;color:var(--mk-muted);line-height:1.5}
+.asof > span{font-size:13px;background:var(--mk-surface);border:1px solid var(--mk-line);border-radius:999px;padding:3px 12px;color:var(--mk-muted);line-height:1.5}
 .asof b{color:var(--mk-ink);font-weight:700}
 
 .step{background:var(--mk-surface);border:1px solid var(--mk-line);border-radius:16px;padding:22px clamp(16px,2.4vw,28px);margin-top:18px}
@@ -366,7 +366,7 @@ a{color:var(--mk-brand-ink)}
   html.has-mobar body{padding-bottom:64px}
 }
 .mobar .it{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
-.mobar .it small{font-size:11.5px;font-weight:700;color:var(--mk-muted)}
+.mobar .it small{font-size:12px;font-weight:700;color:var(--mk-muted)}
 .mobar .it b{font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mobar .it.ok b{color:var(--mk-brand-ink)} .mobar .it.warn b{color:var(--mk-warn)} .mobar .it.bad b{color:var(--mk-danger)} .mobar .it.info b{color:var(--mk-deep)}
 .mobar .go{flex:none;font-size:13px;font-weight:700;color:#fff;background:var(--mk-brand-fill);border-radius:8px;padding:6px 10px}
@@ -405,9 +405,11 @@ a{color:var(--mk-brand-ink)}
 .diff-box h3{font-size:16px;color:var(--mk-cat-5-ink);margin-bottom:8px}
 .diff-box .why li.diff::before{background:var(--mk-cat-5-ink)}
 .summary{display:none}
+.asof .nw{white-space:nowrap;display:inline-block}
+@media (max-width:480px){.asof .sep{display:none}.asof .nw{display:block}}
 /* 計入了甚麼（每欄可撳開） */
 .bd{border-top:1px solid var(--mk-line);padding-top:10px}
-.bd summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--mk-brand-ink);list-style:none;display:flex;align-items:center;gap:6px}
+.bd summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--mk-brand-ink);list-style:none;display:flex;align-items:center;gap:6px;min-height:40px}
 .bd summary::-webkit-details-marker{display:none}
 .bd summary::before{content:"▸";font-size:12px;transition:transform .15s}
 .bd[open] summary::before{transform:rotate(90deg)}
@@ -486,7 +488,27 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
   .print-only td,.print-only th{padding:3px 8px}
   table{font-size:9pt} th,td{padding:4px 8px}
   .mk-footer{font-size:8.5pt}
-  .mk-footer .src li{margin:0}
+  .mk-footer .src li{margin:0;line-height:1.3}
+  .mk-footer .src{columns:2;column-gap:16px;font-size:7.5pt}
+  #ref table{font-size:8pt} #ref th,#ref td{padding:2px 6px;line-height:1.35}
+  #ref .note,.mk-footer p{font-size:7.5pt;line-height:1.4}
+  .mk-footer h4{font-size:8.5pt;margin:4px 0 2px}
+  .mk-footer .mk-ecard{padding:6px 10px;margin:6px 0}
+  .mk-footer .mk-copy{margin:4px 0 0}
+  main .step{margin-top:6px}
+  .check{padding:7px 10px}
+  .col-b{gap:6px}
+  .why li{font-size:8.5pt;line-height:1.35}
+  .mk-kpis{margin-bottom:8px}
+  .print-only{margin-top:6px}
+  .mk-footer .mk-ecard-qr,.mk-footer .mk-ecard-qr svg,.mk-footer .mk-ecard-qr img{width:64px!important;height:64px!important}
+  .mk-footer .src{font-size:7pt}
+  .intro{display:none}
+  .print-only h3{break-after:avoid}
+  .print-only .tbl-wrap{break-before:avoid}
+  #step3 > .step-h{margin-bottom:4px}
+  .mk-footer{padding-top:4px}
+  #ref .step-h p{display:none}
   .mk-footer{background:#fff;color:var(--mk-ink);padding:8px 0 0}
   .mk-footer h2,.mk-footer a,.mk-footer .mk-copy{color:var(--mk-ink)}
 }
@@ -518,12 +540,12 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
     <h1>長生津和公屋，兩邊一次過看</h1>
     <p>長生津（社署）和公屋（房委會）的入息資產計法不同，例如有保障成份的保單現金價值，社署不計、房委會計。先選擇情況，再填寫資料，結果分兩欄顯示。</p>
     <div class="asof">
-      <span>限額：長生津 <b>2026 年 2 月 1 日</b>起｜公屋 <b>2026/27 年度</b>（4 月 1 日起）</span>
+      <span><span class="nw">限額：長生津 <b>2026 年 2 月 1 日</b>起</span><span class="sep">｜</span><span class="nw">公屋 <b>2026/27 年度</b>（4 月 1 日起）</span></span>
     </div>
   </section>
 
   <section class="step" id="step1">
-    <div class="step-h"><span class="step-no">1</span><h2>選擇情況</h2><p>按長者現時的情況選擇一項，之後只會問需要的資料。</p></div>
+    <div class="step-h"><span class="step-no">1</span><h2>選擇情況</h2><p>共 4 個情況，按長者現時的情況選擇一項，之後只會問需要的資料。</p></div>
     <div class="sits">
       <button type="button" class="sit mk-cat-1" data-s="1" aria-pressed="false"><span class="k"><span class="mk-dot"></span>情況 ①</span><b>住公屋，想申請長生津</b><span class="d">看長生津能否批出，以及公屋住戶申報會否受影響。</span></button>
       <button type="button" class="sit mk-cat-2" data-s="2" aria-pressed="false"><span class="k"><span class="mk-dot"></span>情況 ②</span><b>領長生津，想申請公屋</b><span class="d">看遞表及配屋前詳細審查是否符合，可用哪個長者優先計劃。</span></button>
@@ -555,7 +577,7 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
           <div class="hint">長生津不可與綜援、傷殘津貼同時領取</div></div>
         <div class="field wide" id="f_famEx" hidden><label class="chk"><input type="checkbox" id="famEx"> 未滿 60 歲的戶籍成員全部都領綜援，或合資格領傷殘津貼</label><div class="hint">屬房委會豁免入息資產申報的住戶類別</div></div>
         <div class="field wide" id="f_nonkin" hidden><label class="chk"><input type="checkbox" id="nonkin"> 一同申請的長者之間沒有親屬關係（「共享頤年」非親屬長者住戶，限額較高）</label></div>
-        <div class="field" id="f_yrs" hidden><label class="l" for="yrs">已住公屋多久</label><select id="yrs"><option value="lt10">未住滿 10 年</option><option value="ge10">已住滿 10 年</option><option value="nl">經「批出新租約」或「租約事務管理」政策獲批（不論年期）</option></select><div class="hint">決定要申報居住情況、物業，還是入息及資產</div></div>
+        <div class="field" id="f_yrs" hidden><label class="l" for="yrs">已住公屋多久</label><select id="yrs"><option value="">請選擇</option><option value="lt10">未住滿 10 年</option><option value="ge10">已住滿 10 年</option><option value="nl">經「批出新租約」或「租約事務管理」政策獲批（不論年期）</option></select><div class="hint">決定要申報居住情況、物業，還是入息及資產</div></div>
       </div>
     </div>
 
@@ -579,7 +601,7 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
         <div class="field"><label class="l" for="cash">現金及銀行存款</label><input id="cash" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">包括外幣、定期、電子錢包</div></div>
         <div class="field"><label class="l" for="inv">股票、基金、債券、金條</label><input id="inv" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">首飾不用填</div></div>
         <div class="field ins"><label class="l" for="ins">保單現金價值</label><input id="ins" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">所有保單合計：現金價值連累積紅利及利息</div></div>
-        <div class="field ins"><label class="l" for="insX">當中沒有人壽、醫療、危疾保障的保單</label><input id="insX" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">例如純儲蓄、純投資計劃；社署會當投資或儲蓄計。已包括在上一欄</div></div>
+        <div class="field ins"><label class="l" for="insX">當中完全沒有身故、醫療或危疾賠償的計劃</label><input id="insX" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">一般儲蓄壽險、分紅保單有身故賠償，<b>不用</b>填這欄；只有純儲蓄或純投資、沒有任何保障的計劃才填。金額已包括在上一欄</div></div>
         <div class="field ins"><label class="l" for="mpfA">長者的強積金／公積金</label><input id="mpfA" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">未提取的結餘；已提取的放入存款</div></div>
         <div class="field ins f-sp" hidden><label class="l" for="mpfS">配偶的強積金／公積金</label><input id="mpfS" type="number" inputmode="numeric" min="0" placeholder="0"><label class="chk" id="f_spEarly" hidden><input type="checkbox" id="spEarly"> 配偶已可提取（例如 60 歲提早退休）</label></div>
         <div class="field"><label class="l" for="prop">其他物業、車位、內地或海外物業</label><input id="prop" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">非香港住宅；包括鄉下祖屋</div></div>
@@ -605,7 +627,7 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
 
   <section class="step" id="step3" hidden>
     <div class="step-h"><span class="step-no">3</span><h2>結果</h2><p id="resNote">隨資料即時更新。</p></div>
-    <p class="summary" id="summary"></p>
+    <div class="mk-print-case" id="summary"></div>
     <div id="out"><p class="empty">請先填長者本人年齡。</p></div>
   </section>
 
@@ -722,7 +744,8 @@ function setSit(s, scroll){
   $("#step2").hidden = !s; $("#step3").hidden = !s;
   const on = $(".mk-tab[aria-current=page]"); if (on) on.scrollIntoView({block:"nearest", inline:"center"});
   layout(); calc();
-  if (scroll) $("#step2").scrollIntoView({behavior:"smooth"});
+  // 撳情況卡或者頁頭分頁掣都捲落去：未填年齡去「填資料」，已填就去結果（iPad 撳分頁掣唔會以為冇反應）
+  if (scroll) (has("age") ? $("#step3") : $("#step2")).scrollIntoView({behavior:"smooth"});
 }
 function setMar(m){ MAR = m; $$("#mar button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.v === m))); layout(); calc(); }
 function renderPeople(){
@@ -1004,6 +1027,9 @@ function prhTenantColumn(d){
     body += box("ok", "住戶申報", "毋須申報入息及資產", (all60 ? "全戶成員年滿 60 歲" : "全戶成員屬豁免類別（年滿 60 歲、領綜援或合資格領傷殘津貼）") + "，只須每兩年申報居住情況，亦毋須申報是否擁有香港住宅物業。");
     if (d.ins || prop) why.push(li("所以保單現金價值、物業等今次都不用向房委會申報；但如日後加入不屬豁免類別的成員，便要按一般住戶申報。", true));
     else why.push(li("如日後加入不屬豁免類別的成員（例如未滿 60 歲的子女遷入），便要按一般住戶申報。"));
+  } else if (!d.yrs) {
+    sub = "請先選擇已住公屋多久";
+    body += box("info", "住戶申報", "請先選擇已住公屋多久", "未住滿 10 年只須申報居住情況及香港住宅物業；住滿 10 年（或經批出新租約政策獲批）要按富戶政策申報入息及資產。請在上面「已住公屋多久」選擇。");
   } else if (d.yrs === "lt10") {
     sub = "未住滿 10 年：申報居住情況及香港住宅物業";
     body += prop ? box("bad", "住戶申報", "須遷出", "任何戶籍成員擁有香港住宅物業，不論入息資產，都須遷出公屋。")
@@ -1064,8 +1090,8 @@ function diffBox(d){
 function summaryText(d){
   const sit = ["", "住公屋申請長生津", "領長生津申請公屋", "住公屋及領長生津（申報／覆檢）", "未住公屋、未領長生津，兩樣都想申請"][S];
   const fam = (MAR ? `配偶 ${d.sp} 歲` : "單身") + (d.others.length ? `，另有 ${d.others.length} 位家人（${d.others.join("、")} 歲）` : "");
-  const yrs = !PA() ? `；${$("#yrs").selectedOptions[0].text}` : "";
-  return `<b>情況：</b>${sit}。<b>長者</b> ${d.age} 歲，${fam}${yrs}。`;
+  const yrs = !PA() && $("#yrs").value ? `；${$("#yrs").selectedOptions[0].text}` : "";
+  return `<b>列印情況：</b>${sit}・<b>長者</b> ${d.age} 歲，${fam}${yrs}・<b>已計算：</b>長生津及公屋資格`;
 }
 
 function calc(){
@@ -1078,6 +1104,7 @@ function calc(){
   const alerts = [];
   if (!OA() && d.age < 65) alerts.push(box("warn", "請檢查", "年齡與所選情況不符", "你選了「現領長生津」，但長者年齡未滿 65 歲（長生津 65 歲起）。請檢查年齡，或改選其他情況。"));
   if (MAR && d.sp < 18) alerts.push(box("warn", "請檢查", "配偶年齡", "配偶年齡似乎不正確，請檢查。"));
+  if (d.age > 110 || (MAR && d.sp > 110)) alerts.push(box("warn", "請檢查", "年齡似乎不正確", "年齡超過 110 歲，請檢查是否打錯。"));
   $("#out").innerHTML = (alerts.length ? `<div class="alert">${alerts.join("")}</div>` : "") + `<div class="res-grid">${oalaColumn(d)}${prhColumn(d)}</div>${diffBox(d)}${printTable(d)}
     <p class="note">只作初步估算。長生津另須符合居港年期、不可同時領綜援；公屋另須符合入境權、居港年期等。數據更新後，再開分享連結會用新限額計算；要保存當日結果請用「列印 / 存 PDF」。</p>`;
   kpis(d);
@@ -1148,7 +1175,7 @@ function writeHash(){
   NUMS.forEach(id => { const x = $("#" + id).value.trim(); if (x !== "" && !$("#" + id).closest("[hidden]")) p.set(id, x); });
   CHKS.forEach(id => { if (c(id) && !$("#" + id).closest("[hidden]")) p.set(id, 1); });
   if (OTHERS.length) p.set("o", OTHERS.join("."));
-  if (!PA()) p.set("yrs", $("#yrs").value);
+  if (!PA() && $("#yrs").value) p.set("yrs", $("#yrs").value);
   history.replaceState(null, "", "#" + p.toString());
 }
 function readHash(){
@@ -1167,10 +1194,10 @@ function shareScheme(){
 }
 function resetAll(){
   NUMS.forEach(id => $("#" + id).value = ""); CHKS.forEach(id => $("#" + id).checked = false);
-  OTHERS = []; $("#yrs").value = "lt10"; renderPeople(); setMar(0); fmtAll(); calc();
+  OTHERS = []; $("#yrs").value = ""; renderPeople(); setMar(0); fmtAll(); calc();
 }
 
-$$("[data-s]").forEach(b => b.addEventListener("click", () => setSit(+b.dataset.s, b.classList.contains("sit"))));
+$$("[data-s]").forEach(b => b.addEventListener("click", () => setSit(+b.dataset.s, true)));
 $$("#mar button").forEach(b => b.addEventListener("click", () => setMar(+b.dataset.v)));
 document.addEventListener("input", e => { if (e.target.closest("#step2")) { if (e.target.matches(".field > input[type=number]") && !["age","spAge"].includes(e.target.id)) fmtOne(e.target); layout(); calc(); } });
 document.addEventListener("change", e => { if (e.target.closest("#step2")) { layout(); calc(); } });
