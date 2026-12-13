@@ -963,10 +963,18 @@ function prhApplyColumn(d){
       body += st(now, "遞表及配屋前詳細審查", lbl(now) + "；兩個階段都要符合。");
     }
   }
-  if (sch) body += box("info", "可用的長者優先安排", sch.k, sch.d);
+  // 唔合資格（有香港住宅物業，或者最後一關都超出限額）：唔顯示計劃同輪候時間，改講要先做咩
+  const fails = now.prop || !(later.incOk && later.astOk);
+  if (fails) {
+    const need = now.prop
+      ? ["須先處理物業", "申請公屋前須先出售香港住宅物業（包括自住）；由簽署申請表至簽租約，全部成員都不可擁有。處理後才可申請，屆時再看可用的長者優先計劃及輪候時間。"]
+      : ["入息或資產須低於上限", "入息及資產都要低於上限才可申請；可先看上面差多少。符合後再看可用的長者優先計劃及輪候時間。"];
+    body += box("info", "下一步", need[0], need[1]);
+  }
+  else if (sch) body += box("info", "可用的長者優先安排", sch.k, sch.d);
   else if (d.n === 1) body += box("info", "申請類別", "非長者單身：配額及計分制", "未滿 58 歲的一人申請，按「配額及計分制」排隊；年滿 58 歲可改用高齡單身人士優先配屋計劃（HD274 第 2.4.2 段）。");
   else body += box("info", "申請類別", "一般家庭", "按登記日期排隊；有成員年滿 60 歲可考慮「天倫樂」優先配屋計劃。");
-  body += waitBox(sch, d.n);
+  if (!fails) body += waitBox(sch, d.n);
   const why = [];
   if (now.prop) why.push(li((d.hkSelf ? "長生津豁免的自住物業，" : "") + "在公屋申請一律<b>不容許</b>擁有。", true));
   if (d.ins) why.push(li(`保單現金價值 <b class="num">${money(d.ins)}</b> 房委會<b>計</b>資產（儲蓄或投資保險的保單價值，連紅利利息）；長生津只豁免有保障成份的保單。`, true));
