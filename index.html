@@ -251,6 +251,81 @@ tr.mk-row [class^="mk-ic-"],.mk-kpi-t [class^="mk-ic-"]{color:var(--c-ink,var(--
 .mk-pask-btn.on{border-color:var(--mk-brand);box-shadow:inset 0 0 0 1px var(--mk-brand);background:var(--mk-brand-soft)}
 .mk-pask-btn:hover{border-color:var(--mk-brand)}
 .mk-pask-x{display:block;margin:4px auto 0;padding:8px 16px;border:0;background:none;font:inherit;font-size:14px;color:var(--mk-muted);cursor:pointer;min-height:40px}
+/* ---- 要計／不用計一覽（2026 年 12 月，長生津指南長者試用後定）：社會福利工具講「邊啲計入息、邊啲計資產、邊啲唔使計」 ----
+   基本版 .mk-ct：左「要計」（分資產／每月入息）、右「不用計」（可加「可以扣除」一組）。對照版 .mk-ctx：兩個計劃並排，每項兩粒膠囊。
+   橙色＝要計、綠色＝不用計（喺呢度唔代表人壽）；一定有字同 icon，唔淨靠顏色。字刻意大（長者）。 */
+.mk-ct{margin:28px 0 4px;background:#fff;border:1px solid var(--mk-line);border-radius:18px;padding:24px}
+.mk-ct-h{font-size:26px;line-height:1.3;margin:0 0 6px;color:var(--mk-deep)}
+.mk-ct-sub{font-size:18px;line-height:1.6;color:var(--mk-ink);margin:0 0 16px}
+.mk-ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.mk-ct-col{border-radius:14px;padding:0 20px 14px;border:2px solid}
+.mk-ct-col.yes{border-color:var(--mk-cat-2);background:#fff}
+.mk-ct-col.no{border-color:var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-ct-head{display:flex;align-items:center;gap:10px;margin:0 -20px 4px;padding:12px 20px;font-size:24px;font-weight:900;color:#fff;border-radius:11px 11px 0 0}
+.mk-ct-col.yes .mk-ct-head{background:var(--mk-cat-2-ink)} .mk-ct-col.no .mk-ct-head{background:var(--mk-brand-ink)}
+.mk-ct-head i{font-size:24px}
+.mk-ct-grp{display:flex;align-items:center;gap:8px;font-size:19px;margin:16px 0 4px;color:var(--mk-cat-2-ink)}
+.mk-ct-col.no .mk-ct-grp{color:var(--mk-brand-ink)}
+.mk-ct-col ul{list-style:none;margin:0;padding:0}
+.mk-ct-col li{padding:10px 0;border-top:1px solid var(--mk-line)}
+.mk-ct-col.no li{border-top-color:#CDEBDA}
+.mk-ct-col li:first-child{border-top:0}
+.mk-ct-col li b{display:block;font-size:19px;line-height:1.4;color:var(--mk-ink)}
+.mk-ct-col li span{display:block;font-size:17px;line-height:1.6;color:var(--mk-ink);margin-top:2px}
+.mk-ct-tag,.mk-ct-col li .mk-ct-tag{display:inline-block;vertical-align:2px;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.5;background:#fff;color:var(--mk-deep);border:1px solid var(--mk-line);white-space:nowrap}
+.mk-ct-warn{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--mk-warn-soft);border-left:4px solid #D99A00;font-size:17px;line-height:1.6;color:var(--mk-ink)}
+.mk-ct-more{margin:16px 0 0;font-size:17px} .mk-ct-more a{font-weight:700}
+.mk-ct-jump{display:none;gap:10px;margin:0 0 14px}
+.mk-ct-jump a{flex:1;display:block;text-align:center;min-height:48px;padding:12px;border-radius:12px;font-size:18px;font-weight:700;text-decoration:none;border:2px solid}
+.mk-ct-jump a.yes{color:var(--mk-cat-2-ink);border-color:var(--mk-cat-2);background:#fff}
+.mk-ct-jump a.no{color:var(--mk-brand-ink);border-color:var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-ct-seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.mk-ct-seg button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--mk-line);background:#fff;color:var(--mk-ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.mk-ct-seg button[aria-pressed="true"]{background:var(--mk-deep);border-color:var(--mk-deep);color:#fff}
+@media (max-width:860px){.mk-ct-jump{display:flex}.mk-ct-grid{grid-template-columns:1fr}}
+@media (max-width:680px){
+  .mk-ct{padding:18px 14px;margin-top:22px}
+  .mk-ct-h{font-size:23px} .mk-ct-sub{font-size:17px}
+  .mk-ct-col{padding:0 14px 10px} .mk-ct-head{margin:0 -14px 4px;padding:12px 14px;font-size:22px}
+  .mk-ct-col li b{font-size:18px} .mk-ct-col li span{font-size:16px}
+}
+/* 對照版：每行一項，右邊兩格（例如長生津｜公屋），每格一粒膠囊＋一句 */
+.mk-ctx-grp{display:flex;align-items:center;gap:8px;font-size:19px;margin:18px 0 6px;color:var(--mk-deep)}
+.mk-ctx-hd,.mk-ctx-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.mk-ctx-hd{padding:8px 0;border-bottom:2px solid var(--mk-deep);font-size:17px;font-weight:900;color:var(--mk-deep)}
+.mk-ctx-row{padding:12px 0;border-bottom:1px solid var(--mk-line)}
+.mk-ctx-row>div:first-child b{display:block;font-size:19px;line-height:1.4;color:var(--mk-ink)}
+.mk-ctx-row>div:first-child span{display:block;font-size:16px;line-height:1.55;color:var(--mk-muted);margin-top:2px}
+.mk-ctx-c em{display:block;font-style:normal;font-size:16px;line-height:1.55;color:var(--mk-ink);margin-top:4px}
+.mk-ctx-c small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;font-size:14px;font-weight:700;color:var(--mk-muted)} /* 闊畫面靠表頭，讀屏軟件照讀 */
+.mk-cp{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:999px;font-size:16px;font-weight:900;line-height:1.5;border:2px solid;white-space:nowrap}
+.mk-cp.yes{color:var(--mk-cat-2-ink);border-color:var(--mk-cat-2);background:#fff}
+.mk-cp.no{color:var(--mk-brand-ink);border-color:var(--mk-brand);background:var(--mk-brand-soft)}
+.mk-cp.part{color:#5A4300;border-color:#D99A00;background:var(--mk-warn-soft)}
+.mk-cp.bad{color:#fff;border-color:var(--mk-danger);background:var(--mk-danger)}
+.mk-cp.na{color:var(--mk-muted);border-color:var(--mk-line);background:#fff}
+@media (max-width:680px){
+  .mk-ctx-hd{display:none}
+  .mk-ctx-row{grid-template-columns:1fr 1fr;gap:8px 12px}
+  .mk-ctx-row>div:first-child{grid-column:1/-1}
+  .mk-ctx-c small{position:static;width:auto;height:auto;overflow:visible;clip:auto;display:block}
+}
+@media print{
+  .mk-ct{border:0;padding:0;margin:10px 0 0}
+  .mk-ct-h{font-size:15pt} .mk-ct-sub{font-size:10pt;margin-bottom:8px}
+  .mk-ct-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+  .mk-ct-head{font-size:13pt;padding:6px 12px;margin-bottom:0}
+  .mk-ct-grp,.mk-ctx-grp{font-size:11pt;margin:8px 0 2px}
+  .mk-ct-col li{padding:2px 0;break-inside:avoid}
+  .mk-ct-col li b,.mk-ctx-row>div:first-child b{font-size:10pt;line-height:1.3} .mk-ct-col li span,.mk-ctx-row>div:first-child span,.mk-ctx-c em{font-size:9pt;line-height:1.35;margin-top:0}
+  .mk-ct-tag{font-size:8pt}
+  .mk-ct-warn{font-size:9pt;padding:6px 10px}
+  .mk-ctx-hd{display:grid!important;font-size:10pt;padding:3px 0}
+  .mk-ctx-row{grid-template-columns:1.1fr 1fr 1fr!important;padding:4px 0;break-inside:avoid}
+  .mk-ctx-row>div:first-child{grid-column:auto!important}
+  .mk-cp{font-size:9pt;padding:0 6px;border-width:1px}
+  .mk-ct-jump,.mk-ct-seg,.mk-ct-more{display:none!important}
+}
 /* ---- 排版（2026 年 12 月）：唔好有孤字、數字同單位唔拆開（數字同單位嘅不換行空格由 snippets.html 第 10 段「排版」script 處理）---- */
 /* 標題、細標籤：摺行時兩行差唔多長，唔會得一隻字跌落去 */
 h1,h2,h3,h4,h5,figcaption,.mk-kpi-t,.mk-kpi-s,.mk-lead,.lead,.mk-balance{text-wrap:balance}
@@ -432,11 +507,6 @@ a{color:var(--mk-brand-ink)}
 .bd .why-s{display:block;font-size:12px;color:var(--mk-muted);font-weight:400}
 /* 列印專用：輸入金額表 */
 .print-only{display:none}
-/* 兩邊計法對照：預設收埋（只限螢幕） */
-.ref-toggle{font:inherit;font-size:14px;font-weight:700;color:var(--mk-brand-ink);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-top:2px}
-.ref-toggle::before{content:"▸";font-size:12px;transition:transform .15s}
-#ref.open .ref-toggle::before{transform:rotate(90deg)}
-@media screen{#ref:not(.open) .ref-body{display:none}}
 .note{font-size:13px;color:var(--mk-muted);margin-top:14px}
 
 /* 對照表 */
@@ -521,6 +591,10 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
   .mk-footer{background:#fff;color:var(--mk-ink);padding:8px 0 0}
   .mk-footer h2,.mk-footer a,.mk-footer .mk-copy{color:var(--mk-ink)}
 }
+/* 「甚麼要計」一覽（#ref，標準 .mk-ct 對照版） */
+#ref.mk-ct{margin-top:0}
+.grp-ref{font-size:15px;font-weight:700;color:var(--mk-brand-ink);white-space:nowrap}
+@media print{.grp-ref{display:none}}
 </style>
 </head>
 <body>
@@ -591,7 +665,7 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
     </div>
 
     <div class="grp" id="g_inc">
-      <div class="grp-h"><h3><span class="gno">2</span>每月入息（長者及配偶）</h3><span class="gsum" id="sum_inc"></span></div>
+      <div class="grp-h"><h3><span class="gno">2</span>每月入息（長者及配偶）</h3><a class="grp-ref" href="#ref">哪些要計？</a><span class="gsum" id="sum_inc"></span></div>
       <p class="hint">不用填長生津、生果金本身，兩邊都不計。</p>
       <div class="form">
         <div class="field"><label class="l" for="wA">長者工作收入</label><input id="wA" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">未扣強積金；包括兼職、自僱</div></div>
@@ -604,7 +678,7 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
     </div>
 
     <div class="grp" id="g_ast">
-      <div class="grp-h"><h3><span class="gno">3</span>資產（長者及配偶合計）</h3><span class="gsum" id="sum_ast"></span></div>
+      <div class="grp-h"><h3><span class="gno">3</span>資產（長者及配偶合計）</h3><a class="grp-ref" href="#ref">哪些要計？</a><span class="gsum" id="sum_ast"></span></div>
       <p class="hint">按現時市值，扣除按揭等欠款。保單現金價值和強積金分開填，因為兩個部門計法不同。</p>
       <div class="form">
         <div class="field"><label class="l" for="cash">現金及銀行存款</label><input id="cash" type="number" inputmode="numeric" min="0" placeholder="0"><div class="hint">包括外幣、定期、電子錢包</div></div>
@@ -640,28 +714,14 @@ td.y,td.n{color:var(--mk-deep);font-weight:700}
     <div id="out"><p class="empty">請先填長者本人年齡。</p></div>
   </section>
 
-  <section class="step" id="ref">
-    <div class="step-h"><span class="step-no">i</span><h2>兩邊計法對照</h2><p>同一筆錢，社署和房委會的處理不同。</p></div>
-    <button type="button" class="ref-toggle" id="refToggle" aria-expanded="false" aria-controls="refBody">查看對照表</button>
-    <div class="ref-body" id="refBody">
-    <div class="tbl-wrap"><table>
-      <thead><tr><th>項目</th><th>長生津（社署）</th><th>公屋（房委會）</th></tr></thead>
-      <tbody>
-        <tr><td>審查單位</td><td>長者本人；已婚或同居則夫婦合併</td><td>全戶戶籍成員（包括同住子女）</td></tr>
-        <tr><td>保單現金價值</td><td class="n">有人壽、醫療、危疾等保障成份的不計（包括紅利、利息）；沒有保障成份的按投資或儲蓄計</td><td class="y">計（儲蓄或投資保險的保單價值，連紅利利息）</td></tr>
-        <tr><td>自住香港住宅物業</td><td class="n">一個豁免</td><td class="y">申請公屋不可擁有；住戶擁有須遷出</td></tr>
-        <tr><td>內地、海外物業</td><td>計資產</td><td>計資產（扣除按揭）</td></tr>
-        <tr><td>強積金</td><td>長者本人的計；配偶未滿 65 歲豁免</td><td>已提取或可隨時提取的計</td></tr>
-        <tr><td>一筆過退休金、賠償</td><td>計入存款或投資</td><td>申請：只可扣意外受傷喪失工作能力的賠償；富戶申報：退休金、意外賠償、家人離世或危疾賠償都可扣</td></tr>
-        <tr><td>不同住子女給的錢</td><td class="n">不計入息</td><td class="y">計入息（親友資助）</td></tr>
-        <tr><td>長生津、生果金本身</td><td>—</td><td class="n">不計入息（申請及富戶申報都剔除）</td></tr>
-        <tr><td>工作收入</td><td>計；配偶未滿 65 歲的強制性供款可豁免</td><td>可扣強制性強積金供款（5%，上限 $1,500；65 歲或以上毋須供款，不扣）</td></tr>
-        <tr><td>收租</td><td>計淨收益</td><td>扣差餉地租後再扣 20% 開支</td></tr>
-        <tr><td>利息、股息</td><td class="n">入息定義沒有列出（存款、股票本身計資產）</td><td class="y">計入息</td></tr>
-      </tbody>
-    </table></div>
-    <p class="note">本工具未計算：居港年期、綜援（不可同時領長生津）、年金已繳保費（長生津豁免）、離港日數等。申請公屋時，已提取的強積金或一筆過退休金當存款計，不設扣除（HD274 第 4.4.2 段）；富戶申報則可扣除（HD1119C）。投資相連壽險算不算「有保障成份」，社署沒有點名，請向社署確認。</p>
-    </div>
+  <section class="step mk-ct" id="ref">
+    <h2 class="mk-ct-h">甚麼要計、甚麼不用計？</h2>
+    <p class="mk-ct-sub">同一筆錢，社署和房委會的計法不同。橙色是要計的，綠色是不用計的。<b>長生津</b>只計長者本人（已婚或同居計夫婦二人）；<b>公屋</b>全戶成員一起計，包括同住子女。</p>
+    <h3 class="mk-ctx-grp"><i class="mk-ic-building-bank" aria-hidden="true"></i>資產</h3>
+    <div role="group" aria-label="資產：長生津與公屋計法對照"><div class="mk-ctx-hd" aria-hidden="true"><div>項目</div><div>長生津（社署）</div><div>公屋（房委會）</div></div><div class="mk-ctx-row"><div><b>銀行存款、現金、股票、基金</b><span>包括外幣、定期、電子錢包、債券</span></div><div class="mk-ctx-c"><small>長生津</small><span class="mk-cp yes">要計</span></div><div class="mk-ctx-c"><small>公屋</small><span class="mk-cp yes">要計</span></div></div><div class="mk-ctx-row"><div><b>有保障成份的保單</b><span>有人壽、醫療、危疾保障的保單</span></div><div class="mk-ctx-c"><small>長生津</small><span class="mk-cp no">不用計</span><em>現金價值連留在保單內的紅利、利息都不用計</em></div><div class="mk-ctx-c"><small>公屋</small><span class="mk-cp yes">要計</span><em>保單的現金價值連紅利、利息要計</em></div></div><div class="mk-ctx-row"><div><b>沒有保障成份的保單</b><span>只有儲蓄或投資，沒有保障</span></div><div class="mk-ctx-c"><small>長生津</small><span class="mk-cp yes">要計</span><em>當投資或儲蓄計</em></div><div class="mk-ctx-c"><small>公屋</small><span class="mk-cp yes">要計</span></div></div><div class="mk-ctx-row"><div><b>自己住的香港住宅物業</b></div><div class="mk-ctx-c"><small>長生津</small><span class="mk-cp no">不用計</span><em>一個自住物業不用計</em></div><div class="mk-ctx-c"><small>公屋</small><span class="mk-cp bad">不可擁有</span><em>申請時不可以擁有；已住公屋的家庭擁有，須遷出</em></div></div><div class="mk-ctx-row"><div><b>其他物業</b><span>收租的樓、車位，內地或海外的物業</span></div><div class="mk-ctx-c"><small>長生津</small><span class="mk-cp yes">要計</span></div><div class="mk-ctx-c"><small>公屋</small><span class="mk-cp yes">要計</span><em>扣除按揭後計</em></div></div><div class="mk-ctx-row"><div><b>強積金</b></div><div class="mk-ctx-c"><small>長生津</small><span class="mk-cp part">部分要計</span><em>長者本人的要計；配偶未滿 65 歲的不用計</em></div><div class="mk-ctx-c"><small>公屋</small><span class="mk-cp yes">要計</span><em>已提取或可以隨時提取的部分</em></div></div><div class="mk-ctx-row"><div><b>一筆過退休金、賠償</b><span>已收取的退休金，或意外、危疾、家人離世的賠償</span></div><div class="mk-ctx-c"><small>長生津</small><span class="mk-cp yes">要計</span><em>當存款或投資計</em></div><div class="mk-ctx-c"><small>公屋</small><span class="mk-cp part">部分可扣除</span><em>申請時只可扣因意外喪失工作能力的賠償；富戶申報可扣退休金及以上賠償</em></div></div></div>
+    <h3 class="mk-ctx-grp"><i class="mk-ic-wallet" aria-hidden="true"></i>每月入息</h3>
+    <div role="group" aria-label="每月入息：長生津與公屋計法對照"><div class="mk-ctx-hd" aria-hidden="true"><div>項目</div><div>長生津（社署）</div><div>公屋（房委會）</div></div><div class="mk-ctx-row"><div><b>工作收入</b><span>工資、兼職、自僱</span></div><div class="mk-ctx-c"><small>長生津</small><span class="mk-cp yes">要計</span><em>配偶未滿 65 歲的強制性強積金供款可以扣除</em></div><div class="mk-ctx-c"><small>公屋</small><span class="mk-cp yes">要計</span><em>可扣強制性強積金供款（5%，上限 $1,500）</em></div></div><div class="mk-ctx-row"><div><b>長俸、退休金、年金</b><span>每月收到的金額</span></div><div class="mk-ctx-c"><small>長生津</small><span class="mk-cp yes">要計</span></div><div class="mk-ctx-c"><small>公屋</small><span class="mk-cp yes">要計</span></div></div><div class="mk-ctx-row"><div><b>收租</b></div><div class="mk-ctx-c"><small>長生津</small><span class="mk-cp yes">要計</span><em>計淨租金</em></div><div class="mk-ctx-c"><small>公屋</small><span class="mk-cp yes">要計</span><em>扣差餉、地租後，再扣 20% 開支</em></div></div><div class="mk-ctx-row"><div><b>利息、股息、保單派發的紅利</b></div><div class="mk-ctx-c"><small>長生津</small><span class="mk-cp no">不用計</span><em>存款、股票本身已計資產</em></div><div class="mk-ctx-c"><small>公屋</small><span class="mk-cp yes">要計</span></div></div><div class="mk-ctx-row"><div><b>不同住子女、親友給的錢</b><span>家用、零用錢</span></div><div class="mk-ctx-c"><small>長生津</small><span class="mk-cp no">不用計</span></div><div class="mk-ctx-c"><small>公屋</small><span class="mk-cp yes">要計</span><em>當親友資助計</em></div></div><div class="mk-ctx-row"><div><b>長生津、生果金本身</b></div><div class="mk-ctx-c"><small>長生津</small><span class="mk-cp na">—</span></div><div class="mk-ctx-c"><small>公屋</small><span class="mk-cp no">不用計</span></div></div></div>
+    <p class="note">本工具未計算：居港年期、綜援（不可同時領長生津）、年金已繳保費（長生津豁免）、離港日數等。投資相連壽險算不算「有保障成份」，社署沒有點名，請向社署確認。</p>
   </section>
 </div>
 </main>
@@ -1210,11 +1270,6 @@ $$("[data-s]").forEach(b => b.addEventListener("click", () => setSit(+b.dataset.
 $$("#mar button").forEach(b => b.addEventListener("click", () => setMar(+b.dataset.v)));
 document.addEventListener("input", e => { if (e.target.closest("#step2")) { if (e.target.matches(".field > input[type=number]") && !["age","spAge"].includes(e.target.id)) fmtOne(e.target); layout(); calc(); } });
 document.addEventListener("change", e => { if (e.target.closest("#step2")) { layout(); calc(); } });
-$("#refToggle").addEventListener("click", () => {
-  const open = $("#ref").classList.toggle("open");
-  $("#refToggle").setAttribute("aria-expanded", String(open));
-  $("#refToggle").textContent = open ? "收起對照表" : "查看對照表";
-});
 renderPeople();
 readHash();
 fmtAll();
